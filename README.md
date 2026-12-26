@@ -7,7 +7,7 @@
 - 기간: 2026.09 – 2026.12 · 5인 팀
 - 교육용 서비스이며 매수·매도 권유, 목표가 제시, 수익 보장을 하지 않습니다.
 
-[![시연 영상 보기](docs/demo.png)](https://github.com/joongsikchoi/alpha-academy-web/blob/main/docs/demo.mp4)
+[![시연 영상 보기](docs/demo.png)](https://joongsikchoi.github.io/alpha-academy-web/)
 
 그림을 누르면 시연 영상(2분 10초, 소리 없음)을 볼 수 있습니다.
 

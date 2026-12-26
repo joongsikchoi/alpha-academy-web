@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알파 아카데미 시연 영상</title>
+<style>
+  body { margin: 0; background: #fff; color: #221a2e; font-family: Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.6; word-break: keep-all; }
+  main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 56px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+  p { margin: 0 0 20px; color: #554c63; }
+  video { width: 100%; aspect-ratio: 16 / 10; display: block; border: 1px solid #ddd6e6; border-radius: 8px; background: #f6f3fa; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 24px; }
+  button { font: inherit; font-size: 15px; padding: 7px 14px; border: 1px solid #cfc4de; border-radius: 6px; background: #fff; color: #4c2c78; cursor: pointer; }
+  button:hover { background: #f3edf9; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #b79ad8; outline-offset: 2px; }
+  a { color: #5a3391; }
+</style>
+</head>
+<body>
+<main>
+  <h1>알파 아카데미 시연 영상</h1>
+  <p>유명 투자자 6인의 AI 페르소나로 투자 기준을 배우는 주식 교육 웹 서비스입니다. 2분 10초, 소리는 없습니다.</p>
+  <video id="v" src="demo.mp4" poster="demo.png" controls playsinline preload="metadata"></video>
+  <ul aria-label="장면으로 이동">
+    <li><button data-t="13">투자 성향 진단</button></li>
+    <li><button data-t="28">학습실과 퀴즈</button></li>
+    <li><button data-t="66">투자자 탐구와 AI 대화</button></li>
+    <li><button data-t="87">시장 브리핑</button></li>
+    <li><button data-t="98">과거 시뮬레이션</button></li>
+    <li><button data-t="115">가상 매매</button></li>
+  </ul>
+  <p><a href="https://github.com/joongsikchoi/alpha-academy-web">코드 보기</a>, <a href="https://alpha-academy.duckdns.org">서비스 열기</a> (매일 09시부터 18시쯤까지)</p>
+</main>
+<script>
+  const v = document.getElementById('v');
+  document.querySelectorAll('button').forEach(b => b.onclick = () => { v.currentTime = +b.dataset.t; v.play(); });
+</script>
+</body>
+</html>
