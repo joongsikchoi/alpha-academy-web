@@ -1,0 +1,35 @@
+# persona_llm 팀 공유본 .gitignore
+# 저장소에는 코드·설정·문서·원문 없는 테스트만 둔다. 실행 자료(인덱스·카드·문서 메타)는 별도 자료.
+
+# ---- 실행 환경
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# ---- 실행 자료(원문 발췌 포함)는 올리지 않음
+data/
+
+# ---- (예전) 투자자별 카드 명세 — 최종본에서는 없어짐. 혹시 생겨도 올리지 않음
+knowledge/drafts/*
+
+
+# ---- 평가셋·평가 실행 결과(원문 인용 포함)
+eval/
+eval_runs/
+baseline/
+
+# ---- 모델 캐시·로그·압축
+.cache/
+models/
+hf_cache/
+*.log
+*.zip
+*.bak

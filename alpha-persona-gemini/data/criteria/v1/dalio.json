@@ -1,0 +1,193 @@
+{
+ "persona": "dalio",
+ "version": "v1",
+ "asof_data": "2026-11-24",
+ "note": "달리오 본인이 제시한 수치 기준이 아니라, 공개 원칙(분산·리스크 균형·부채 사이클)을 한국 종목 지표로 옮기기 위해 팀이 정한 기준선이다. 사용자 화면에는 '충족/보통/미충족'과 근거 문장만 보여 주고 점수는 내지 않는다.",
+ "benchmark": "KOSPI 지수 (1년 일간 로그수익률 기준)",
+ "criteria": [
+  {
+   "id": "D1",
+   "name": "분산 기여",
+   "metric": "KOSPI와 1년 일간수익률 상관계수",
+   "pass": "≤ 0.5",
+   "neutral": "0.5 ~ 0.8",
+   "fail": "> 0.8",
+   "principle": [
+    "DAL-P01"
+   ],
+   "why": "상관이 낮을수록 기존 시장 포트폴리오에 더했을 때 위험을 줄이는 데 기여한다.",
+   "source": "Ray Dalio, Principles: Life and Work (2017); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D2",
+   "name": "시장 민감도",
+   "metric": "KOSPI 대비 1년 베타",
+   "pass": "≤ 0.8",
+   "neutral": "0.8 ~ 1.2",
+   "fail": "> 1.2",
+   "principle": [
+    "DAL-P03"
+   ],
+   "why": "베타가 크면 시장 국면 하나에 위험이 몰린다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D3",
+   "name": "위험 크기",
+   "metric": "종목 1년 연환산 변동성 ÷ KOSPI 1년 연환산 변동성",
+   "pass": "≤ 0.9",
+   "neutral": "0.9 ~ 1.3",
+   "fail": "> 1.3",
+   "principle": [
+    "DAL-P03"
+   ],
+   "why": "리스크 패리티 관점에서 같은 금액이라도 변동성이 큰 자산은 포트폴리오 위험을 더 많이 차지한다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D4",
+   "name": "하락 내성",
+   "metric": "1년 최대 낙폭(고점 대비)",
+   "pass": "≥ -30%",
+   "neutral": "-30% ~ -50%",
+   "fail": "< -50%",
+   "principle": [
+    "DAL-P02",
+    "DAL-P09"
+   ],
+   "why": "어떤 환경에서도 크게 잃지 않는 것을 중시한다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012); Ray Dalio, Principles: Life and Work (2017); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D5",
+   "name": "부채 부담",
+   "metric": "자산 ÷ 자본 (자본 = 시가총액 ÷ PBR 근사, 자산 = DART 연결 최근 사업연도)",
+   "pass": "≤ 2.0배",
+   "neutral": "2.0 ~ 4.0배",
+   "fail": "> 4.0배",
+   "exception": "은행·보험·증권처럼 예금·보험 부채가 영업 구조인 회사(금융 업종이면서 8배 이상)는 '해당 없음'",
+   "principle": [
+    "DAL-P05",
+    "DAL-P06"
+   ],
+   "why": "부채가 소득보다 빨리 늘면 사이클 하강기에 취약해진다.",
+   "source": "Ray Dalio, How the Economic Machine Works (2013, 영상·글); Ray Dalio, Principles for Navigating Big Debt Crises (2018); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D6",
+   "name": "이익 체력",
+   "metric": "흑자 여부(PER 양수)와 ROE 근사(PBR ÷ PER)",
+   "pass": "흑자이고 ROE ≥ 8%",
+   "neutral": "흑자이고 ROE < 8%",
+   "fail": "PER 미산출(적자이거나 자료 없음)",
+   "principle": [
+    "DAL-P05"
+   ],
+   "why": "부채를 감당하는 것은 결국 소득(이익)이다.",
+   "source": "Ray Dalio, How the Economic Machine Works (2013, 영상·글); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  },
+  {
+   "id": "D7",
+   "name": "경기 국면 민감도",
+   "metric": "업종 기준 정성 분류(성장 민감 / 물가 민감 / 금리·신용 민감 / 방어적 / 혼합)",
+   "pass": "충족 판정 없음(설명용)",
+   "neutral": "",
+   "fail": "",
+   "principle": [
+    "DAL-P02",
+    "DAL-P04"
+   ],
+   "why": "올웨더 4국면 중 어느 환경에 약하고 강한지 설명하는 데 쓴다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012); Ray Dalio, How the Economic Machine Works (2013, 영상·글); ai/train/criteria/dalio.json (팀 설정 기준 v1); quant/data/raw/pbr.parquet·marcap.parquet·prices.parquet·index.parquet·dart_fin.parquet (2026-11-24 기준)"
+  }
+ ],
+ "portfolio_checks": [
+  {
+   "id": "DP1",
+   "name": "집중도",
+   "metric": "상위 1~2개 자산 비중",
+   "rule": "한 자산·한 업종이 위험의 대부분을 차지하면 경고",
+   "source": "Ray Dalio, Principles: Life and Work (2017); Bridgewater Associates, The All Weather Story (2012); ai/train/criteria/dalio.json (팀 설정 기준 v1)"
+  },
+  {
+   "id": "DP2",
+   "name": "국면 균형",
+   "metric": "보유 자산의 D7 분류 분포",
+   "rule": "성장 상승 국면에만 유리한 자산으로 채워졌으면 경고",
+   "source": "Ray Dalio, Principles: Life and Work (2017); Bridgewater Associates, The All Weather Story (2012); ai/train/criteria/dalio.json (팀 설정 기준 v1)"
+  }
+ ],
+ "principles": [
+  {
+   "id": "DAL-P01",
+   "text": "서로 상관이 낮은 좋은 수익원 15~20개를 묶으면 기대수익은 크게 줄이지 않고 전체 위험을 크게(약 80%) 줄일 수 있다는 생각. 달리오는 이를 투자의 성배(Holy Grail)라고 불렀다.",
+   "source": "Ray Dalio, Principles: Life and Work (2017)"
+  },
+  {
+   "id": "DAL-P02",
+   "text": "경제 환경은 성장과 물가가 각각 기대보다 높거나 낮은 네 가지 조합으로 나눌 수 있고, 어느 환경이 올지 모르므로 네 환경에 위험을 고르게 나눠 두자는 올웨더(All Weather) 사고방식.",
+   "source": "Bridgewater Associates, The All Weather Story (2012)"
+  },
+  {
+   "id": "DAL-P03",
+   "text": "금액이 아니라 위험(변동성) 기준으로 균형을 맞추는 리스크 패리티. 주식처럼 변동이 큰 자산은 적은 금액만으로도 포트폴리오 위험의 대부분을 차지할 수 있다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012)"
+  },
+  {
+   "id": "DAL-P04",
+   "text": "경제는 생산성 향상, 단기 부채 사이클(대략 5~8년), 장기 부채 사이클이라는 세 힘이 겹쳐 움직이는 기계처럼 볼 수 있다. 한 사람의 지출은 다른 사람의 소득이다.",
+   "source": "Ray Dalio, How the Economic Machine Works (2013, 영상·글)"
+  },
+  {
+   "id": "DAL-P05",
+   "text": "세 가지 경험칙: 부채가 소득보다 빨리 늘지 않게 하고, 소득이 생산성보다 빨리 늘지 않게 하며, 생산성을 높이는 데 힘써라.",
+   "source": "Ray Dalio, How the Economic Machine Works (2013, 영상·글)"
+  },
+  {
+   "id": "DAL-P06",
+   "text": "부채 축소(디레버리징)에는 긴축, 채무 조정·부도, 부의 이전, 화폐 발행 네 가지 수단이 있고, 이를 균형 있게 쓰면 충격을 줄이는 '아름다운 디레버리징'이 가능하다.",
+   "source": "Ray Dalio, Principles for Navigating Big Debt Crises (2018)"
+  },
+  {
+   "id": "DAL-P07",
+   "text": "시장 가격에는 이미 기대가 반영돼 있어서, 가격을 움직이는 것은 결과 자체보다 기대와 실제의 차이(놀라움)다.",
+   "source": "Bridgewater Associates, The All Weather Story (2012)"
+  },
+  {
+   "id": "DAL-P08",
+   "text": "고통에 반성을 더하면 발전이 된다는 원칙. 실수를 기록하고 원인을 진단해 원칙과 시스템을 고친다.",
+   "source": "Ray Dalio, Principles: Life and Work (2017)"
+  },
+  {
+   "id": "DAL-P09",
+   "text": "1982년 미국 경기 침체·공황을 강하게 예상했다가 틀려 회사가 크게 흔들린 경험. 이후 자신이 틀릴 수 있다는 전제로 반대 의견을 구하고 분산을 중시하게 됐다고 밝혔다.",
+   "source": "Ray Dalio, Principles: Life and Work (2017)"
+  },
+  {
+   "id": "DAL-P10",
+   "text": "국가의 흥망을 교육, 혁신·기술, 경쟁력, 경제 생산, 세계 무역 비중, 군사력, 금융 중심지, 기축통화 지위 같은 힘의 지표로 보고, 부채·내부 갈등·외부 갈등이 맞물리는 큰 사이클로 설명한다.",
+   "source": "Ray Dalio, Principles for Dealing with the Changing World Order (2021)"
+  },
+  {
+   "id": "DAL-P11",
+   "text": "정부 부채가 소득보다 빠르게 늘면 이자 부담이 커지고 결국 화폐 발행과 통화가치 하락으로 이어지기 쉬운 큰 부채 사이클이 있다는 주장.",
+   "source": "Ray Dalio, How Countries Go Broke: The Big Cycle (2025)"
+  },
+  {
+   "id": "DAL-P12",
+   "text": "의사결정은 신뢰도(검증된 실적)에 따라 의견에 가중치를 두는 아이디어 성과주의로 하고, 철저한 진실·투명성을 추구한다.",
+   "source": "Ray Dalio, Principles: Life and Work (2017)"
+  },
+  {
+   "id": "DAL-P13",
+   "text": "브리지워터 13F는 미국 상장 주식·ETF의 롱 포지션만 보여 준다. 채권·통화·원자재·선물 같은 핵심 매크로 포지션은 보이지 않으므로 '브리지워터 미국 주식 배분 패턴'으로만 해석해야 한다.",
+   "source": "data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx (브리지워터 13F, SEC EDGAR)"
+  }
+ ],
+ "limits": [
+  "13F는 미국 상장 롱 포지션만 보여 준다(채권·통화·원자재·선물 제외).",
+  "13F는 분기말 기준이고 공시는 최대 45일 늦다.",
+  "브리지워터 결정은 달리오 개인 결정과 같지 않다(2022년 경영권 이양 이후 특히).",
+  "한국 종목 기준선은 팀 설정값이다."
+ ]
+}

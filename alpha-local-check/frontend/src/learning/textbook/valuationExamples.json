@@ -1,0 +1,103 @@
+{
+  "intrinsic-value": {
+    "title": "내가 추정한 기업 가치가 틀렸다면?",
+    "initialValue": 10000,
+    "marketPrice": 7000,
+    "revisedValue": {
+      "default": 8000,
+      "min": 4000,
+      "max": 12000,
+      "step": 500
+    },
+    "initialMarginPct": 30,
+    "barMax": 12000,
+    "formula": "(revisedValue-marketPrice)/revisedValue*100",
+    "cases": [
+      {
+        "revisedValue": 4000,
+        "difference": -3000,
+        "marginPct": -75.0
+      },
+      {
+        "revisedValue": 6500,
+        "difference": -500,
+        "marginPct": -7.6923076923076925
+      },
+      {
+        "revisedValue": 7000,
+        "difference": 0,
+        "marginPct": 0.0
+      },
+      {
+        "revisedValue": 8000,
+        "difference": 1000,
+        "marginPct": 12.5
+      },
+      {
+        "revisedValue": 10000,
+        "difference": 3000,
+        "marginPct": 30.0
+      },
+      {
+        "revisedValue": 12000,
+        "difference": 5000,
+        "marginPct": 41.66666666666667
+      }
+    ],
+    "note": "시장가격이 일정하다고 가정한 교육용 사례예요. 추정 내재가치와 실제 투자 손익은 다르며 안전마진은 손실을 막아 주는 보장이 아니에요."
+  },
+  "alpha-valuation": {
+    "title": "주가가 변하면 어떤 지표가 달라질까요?",
+    "price": {
+      "default": 27000,
+      "min": 10000,
+      "max": 50000,
+      "step": 1000
+    },
+    "shares": 10000000,
+    "profitEok": 404.3,
+    "equityEok": 2375.46,
+    "debtEok": 703.4,
+    "dividendPerShareWon": 600,
+    "fcfEok": 404.18,
+    "dividendTotalEok": 60,
+    "fixedMetrics": {
+      "roePct": 17.01986141631516,
+      "debtRatioPct": 29.61110690140015,
+      "payoutPct": 14.840465001236705
+    },
+    "cases": [
+      {
+        "price": 10000,
+        "marketCapEok": 1000.0,
+        "per": 2.4734108335394507,
+        "pbr": 0.4209710961245401,
+        "dividendYieldPct": 6.0,
+        "fcfYieldPct": 40.418
+      },
+      {
+        "price": 27000,
+        "marketCapEok": 2700.0,
+        "per": 6.678209250556518,
+        "pbr": 1.1366219595362583,
+        "dividendYieldPct": 2.2222222222222223,
+        "fcfYieldPct": 14.96962962962963
+      },
+      {
+        "price": 50000,
+        "marketCapEok": 5000.0,
+        "per": 12.367054167697255,
+        "pbr": 2.1048554806227004,
+        "dividendYieldPct": 1.2,
+        "fcfYieldPct": 8.0836
+      }
+    ],
+    "formula": {
+      "marketCapEok": "priceWon*shares/100000000 = priceWon/10",
+      "per": "marketCapEok/profitEok",
+      "pbr": "marketCapEok/equityEok",
+      "dividendYieldPct": "dividendPerShareWon/priceWon*100",
+      "fcfYieldPct": "fcfEok/marketCapEok*100"
+    }
+  }
+}

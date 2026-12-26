@@ -1,0 +1,16 @@
+persona_rag_6p v0.5
+commit ea8a8d1
+built 2026-12-08
+index buffett index_20261202T154739
+index dalio index_20261204T163802
+index burry index_20261204T100311
+index wood index_20261204T181948
+index dennis index_20261205T153141
+index asness index_20261205T154010
+cards buffett cards_20261208T133429
+cards dalio cards_20261207T231428
+cards burry cards_20261208T133604
+cards wood cards_20261207T231508
+cards dennis cards_20261208T170620
+cards asness cards_20261208T170642
+exclusions dalio_essay_countries_go_broke_5min

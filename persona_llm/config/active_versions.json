@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-05",
+  "decision": "docs/decisions/024-active-versions-rag-service.md",
+  "description": "서비스 경로(search·Context Builder·RagService)가 쓰는 투자자별 활성 Chunk·인덱스와 모델 revision. 서비스 경로는 이 파일만 읽고 '가장 최근 폴더'로 대체하지 않는다. 지정 버전이 없거나 sha256·행 수가 다르면 오류(retrieval/active.py). 실험·평가는 --index-run으로 다른 버전을 명시할 수 있다(기본은 이 파일).",
+  "models": {
+    "embedding": {
+      "name": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "local_files_only": true,
+      "basis": "HF 캐시 refs/main = 이 커밋(2026-12-03 오프라인 확인). 활성 인덱스 3개 index_run.json embedder.hf_cache_refs.main과 embed_cache 기록 revision이 모두 이 값. 실제 로드 파일은 snapshots/5617a9f…/pytorch_model.bin(refs/pr/130 safetensors 아님)"
+    },
+    "reranker": {
+      "name": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "local_files_only": true,
+      "basis": "HF 캐시 refs/main = 이 커밋(2026-12-03 오프라인 확인). 저장 점수 폴더 bge-reranker-v2-m3_953dc6f6_ml1024*의 meta.json revision과 같음"
+    }
+  },
+  "personas": {
+    "buffett": {
+      "chunk_run": "chunk_20261202T154654",
+      "index_run": "index_20261202T154739",
+      "embeddings_npy_sha256": "5eec7561643d55ba7781816c01323128712ef9312be9cb01a816b6ef77b48cdf",
+      "rows_jsonl_sha256": "ef350945f7386bc9b4b70641a8de6a366398b7cea8f58bcd55f5e2d6766ef766",
+      "n_rows": 3176,
+      "n_documents": 49,
+      "n_documents_note": "인덱스에 들어간 문서 수. documents.jsonl의 버핏 문서는 50건(보존용 buffett_owners_manual_1999는 인덱스 제외)"
+    },
+    "dalio": {
+      "chunk_run": "chunk_20261204T163749",
+      "index_run": "index_20261204T163802",
+      "embeddings_npy_sha256": "2e204ba49184d3723170dc523b87c9cc2781fdc51310d9640a0ebc77d724eb58",
+      "rows_jsonl_sha256": "8db477bc1e96565966c3d9ee8b9cdd4f6975b889ccb84831c737a3c0dba940e2",
+      "n_rows": 574,
+      "n_documents": 19,
+      "note": "2026-12-04: 추출기 1.9·chunker 1.3 — 녹취·인터뷰 5건(Talks at Google·MIB Live·LEADERS 3)의 진행자 소개·인사·편집자 주·회사 소개 제거, 진행자 질문은 검색 제외하고 다음 답변의 맥락 머리말로만(questions_as_context), Talks at Google 21쪽 답변 화자 수정"
+    },
+    "burry": {
+      "chunk_run": "chunk_20261204T093147",
+      "index_run": "index_20261204T100311",
+      "embeddings_npy_sha256": "a28a62c4b61865507d62fc0ddf6a9534a5cb90e78965cf1a1f9604f15b40ece0",
+      "rows_jsonl_sha256": "70d5ee9f3fdca2dcc2c8f8626ee42dcfd8d90f86308c7431a3cbc7c4bd2f1b6d",
+      "n_rows": 256,
+      "n_documents": 58,
+      "note": "2026-12-04: MSN 'Value Doc' Wayback 사본 51건·NYT 기고 재게시본·2001 서한 발췌 추가(팀 결정: 재게시본·Wayback 자동 수집)"
+    },
+    "wood": {
+      "chunk_run": "chunk_20261204T181913",
+      "index_run": "index_20261204T181948",
+      "embeddings_npy_sha256": "c7876db89e62514a9e39d77c27cefa127ff9343b56c565d849828a604ae31f85",
+      "rows_jsonl_sha256": "7e36ba25c27caf56394ae89e33fb9dc866c4e0bb10ef9268ea423c13ca8fd263",
+      "n_rows": 369,
+      "n_documents": 25,
+      "note": "2026-12-04: 추출기 1.9·chunker 1.3 — 인터뷰·녹취 6건(ETF Trends·ii·Morningstar 2023·2025·ICE House·SALT)의 진행자 질문은 검색 제외하고 다음 답변의 맥락 머리말로만(questions_as_context), 편집자 소개·인사·마무리·광고·면책·방송 도입 내레이션 제거(우드 발언 블록은 그대로)"
+    },
+    "dennis": {
+      "chunk_run": "chunk_20261205T153103",
+      "index_run": "index_20261205T153141",
+      "embeddings_npy_sha256": "ad829ad9f8a2b4522fae9c3a9441041492113a6e9cde6c6468a01cec809f6af1",
+      "rows_jsonl_sha256": "3826f7091e5eb6a3bc33cb8b366c4aed521b787277ea3c43243193c4f55efe9e",
+      "n_rows": 135,
+      "n_documents": 4,
+      "note": "2026-12-05 첫 활성: 데니스 원문 4건(S&C 2005 인터뷰 발췌·터틀 참가자 규칙 문서·FIA 소개·위키백과). 본인 발언 Chunk는 4개뿐"
+    },
+    "asness": {
+      "chunk_run": "chunk_20261205T153956",
+      "index_run": "index_20261205T154010",
+      "embeddings_npy_sha256": "4ca82446f7387d944bbb11c6a1f2d9fad8318c9a14d4745b4ab1c10590ce6c5c",
+      "rows_jsonl_sha256": "1f2ac42029501e97fcec75bf93ffc66d39b564b2995d3904fb15c097dda21f6c",
+      "n_rows": 902,
+      "n_documents": 5,
+      "note": "2026-12-05 첫 활성: 애스니스 원문 5건(MIB 2023·CWT 2015 녹취, VME 공저 논문, Chicago Booth Review·Acquirer's Multiple 해설). 논문 회전 표·그림 쪽과 참고문헌은 검색 제외"
+    }
+  },
+  "knowledge": {
+    "buffett": {
+      "index_run": "cards_20261208T133429",
+      "cards_file_sha256": "06b4d999d3c9f72f394402014a86405d29589b6063f8ceb177a1e9fa0d1c4db8",
+      "embeddings_npy_sha256": "b34478cdb9521cca03df702c095915786c1024cd0b1a25c7fe89098eaa35b436",
+      "rows_jsonl_sha256": "573cd23e2c271cdb23f1d631d703ab508988e64b56c2a8ae8b19ce2649b2fac3",
+      "n_cards": 22
+    },
+    "dalio": {
+      "index_run": "cards_20261207T231428",
+      "cards_file_sha256": "ee9d76c5cafdab968ed7e8290ef89b6900283073d75ec362cc569d519c296bab",
+      "embeddings_npy_sha256": "9810c52233cd60fc881b966bcfd7e0d1906a33360258b8aacb743d8f5753ba84",
+      "rows_jsonl_sha256": "b53d7f3d01cfcd06fa5177b6250244604a44300b8bf77f729e744be1f5e5c47f",
+      "n_cards": 20
+    },
+    "burry": {
+      "index_run": "cards_20261208T133604",
+      "cards_file_sha256": "bd0cf187fa40e3f9b7a70f3d38dd864089abaf8025890c0b941c2e94fc1fc4b8",
+      "embeddings_npy_sha256": "db2b02a8b9e277ae2c339b2debc25cd132a065d98574a015ca0979a89e5a65ac",
+      "rows_jsonl_sha256": "5d715f1edde55fb71583ee25efadd1061dd836d7dc8c0d10b96bd880a38f1dc1",
+      "n_cards": 30
+    },
+    "wood": {
+      "index_run": "cards_20261207T231508",
+      "cards_file_sha256": "005136648625fe1acd102857d575d69a29f6fe459c08eb0debe0140c81d3f9f0",
+      "embeddings_npy_sha256": "1fdf160c72d39ea5facc70ff2ae9049e4fb1a742b7f9041b7f437176f12f0f48",
+      "rows_jsonl_sha256": "78f210b6f25a455cd78ed470dca78c109775f10b3bfa856ff26b8c123319d130",
+      "n_cards": 23
+    },
+    "dennis": {
+      "index_run": "cards_20261208T170620",
+      "cards_file_sha256": "2f9d3d2476417541b4fe489ea2c1271a686b1658539dcf40ee010cc569911929",
+      "embeddings_npy_sha256": "22adefea93a04d8cba46e7fae7e659abb2b5114fb3233a5aa576e8bd88f54958",
+      "rows_jsonl_sha256": "6a0ca52ec3db880f9df387a2e3bb0a9367177faf85752e7d11ed99bc596b2d68",
+      "n_cards": 11
+    },
+    "asness": {
+      "index_run": "cards_20261208T170642",
+      "cards_file_sha256": "be5ba533fabae57c4eca78f87108ae58bf64b3e3f9eb2821547582223e553144",
+      "embeddings_npy_sha256": "fc7cd5b7a505e36f42144b653511cbd519e665ddf70ad487a9e34edf9843c2d7",
+      "rows_jsonl_sha256": "d0abf9ab3c1c2931c233c21d6005606c03244c629865854b767159a57698728a",
+      "n_cards": 9
+    }
+  }
+}

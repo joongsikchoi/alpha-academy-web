@@ -1,0 +1,91 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "masters-debate-api/1.0",
+ "title": "대가들의 논쟁 전달 형식(debate_api.json) 1.1",
+ "description": "AI팀이 매주 만드는 결과 파일. 설명은 docs/debate_api.md. status가 approved인 것만 게시한다.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema_version", "id", "week", "status", "approved_at", "generated_at", "data_as_of", "issue",
+              "stance_labels", "opinions", "matchups", "summary", "disclaimer"],
+ "properties": {
+  "schema_version": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+  "id": {"type": "string", "pattern": "^debate-[0-9]{4}-W[0-9]{2}$"},
+  "week": {"type": "string", "pattern": "^[0-9]{4}-W[0-9]{2}$"},
+  "status": {"type": "string", "enum": ["draft", "approved"]},
+  "approved_at": {"type": ["string", "null"]},
+  "generated_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"},
+  "generator_version": {"type": "string", "description": "결과를 만든 AI팀 코드·프롬프트 버전(선택, 1.1부터)"},
+  "data_as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+  "issue": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["title", "summary", "question", "related_stocks", "articles"],
+   "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "question": {"type": "string", "minLength": 1},
+    "related_stocks": {
+     "type": "array", "maxItems": 2,
+     "items": {"type": "object", "additionalProperties": false, "required": ["code", "name"],
+               "properties": {"code": {"type": "string", "pattern": "^[0-9A-Z]{6}$"}, "name": {"type": "string"}}}
+    },
+    "articles": {
+     "type": "array", "maxItems": 8,
+     "items": {"type": "object", "additionalProperties": false, "required": ["title", "date", "url"],
+               "properties": {"title": {"type": "string"}, "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+                              "url": {"type": "string", "pattern": "^https?://"}}}
+    }
+   }
+  },
+  "stance_labels": {
+   "type": "array", "minItems": 4,
+   "items": {"type": "object", "additionalProperties": false, "required": ["code", "label"],
+             "properties": {"code": {"$ref": "#/$defs/stance"}, "label": {"type": "string"}}}
+  },
+  "opinions": {
+   "type": "array", "minItems": 1,
+   "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["persona_id", "name", "name_full", "style", "stance", "stance_label", "headline", "body"],
+    "properties": {
+     "persona_id": {"$ref": "#/$defs/persona"},
+     "name": {"type": "string", "minLength": 1},
+     "name_full": {"type": "string", "minLength": 1},
+     "style": {"type": "string"},
+     "stance": {"$ref": "#/$defs/stance"},
+     "stance_label": {"type": "string"},
+     "headline": {"type": "string"},
+     "body": {"type": "string", "minLength": 1}
+    }
+   }
+  },
+  "matchups": {
+   "type": "array",
+   "items": {
+    "type": "object", "additionalProperties": false, "required": ["personas", "turns"],
+    "properties": {
+     "personas": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/persona"}},
+     "turns": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["from", "to", "body"],
+                "properties": {"from": {"$ref": "#/$defs/persona"}, "to": {"$ref": "#/$defs/persona"}, "body": {"type": "string"}}}
+     }
+    }
+   }
+  },
+  "summary": {
+   "type": "object", "additionalProperties": false, "required": ["headline", "agree", "disagree", "settle"],
+   "properties": {
+    "headline": {"type": "string"},
+    "agree": {"type": "array", "items": {"type": "string"}},
+    "disagree": {"type": "array", "items": {"type": "string"}},
+    "settle": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "disclaimer": {"type": "string", "minLength": 1}
+ },
+ "$defs": {
+  "persona": {"type": "string", "enum": ["buffett", "burry", "wood", "dalio", "asness", "dennis"]},
+  "stance": {"type": "string", "enum": ["opportunity", "risk", "neutral", "withhold"]}
+ }
+}

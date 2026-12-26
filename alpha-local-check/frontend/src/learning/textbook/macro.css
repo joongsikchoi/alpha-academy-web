@@ -1,0 +1,147 @@
+.chartBook .assetStrip {
+  display: flex;
+  height: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.chartBook .assetDot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.chartBook [data-activity='rebalance'] .primary {
+  display: flex;
+  margin: 16px auto;
+}
+.chartBook .shockGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 2px;
+  margin-top: 16px;
+}
+.chartBook .shockGrid span {
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
+}
+.chartBook [data-activity='diversification-shock'] .finLegend {
+  font-size: 15px;
+}
+.chartBook [data-activity='decision-review'] p {
+  margin: 16px 0 0;
+}
+@media (max-width: 600px) {
+  .chartBook [data-activity='asset-allocation'] table :is(td, th) {
+    padding: 6px 3px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .chartBook :is([data-activity='portfolio-risk-paths'], [data-activity='basket-analysis']) :is(th, td) {
+    padding: 8px 4px;
+    font-size: 13px;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+.chartBook .macroExample > div {
+  margin: 20px 0;
+}
+.chartBook .macroExample .assetStrip {
+  margin: 6px 0;
+}
+.chartBook
+  :is(.macroCycle, [data-activity='growth-inflation-regimes'], [data-activity='fx-investment-return'])
+  :is(th, td) {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .chartBook
+    :is(
+      .macroCycle,
+      [data-activity='growth-inflation-regimes'],
+      [data-activity='fx-investment-return'],
+      .macroExample
+    )
+    :is(th, td) {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .chartBook .macroCycle table {
+    display: block;
+    overflow-x: auto;
+  }
+  .chartBook .macroCycle tr > :nth-child(2),
+  .chartBook .macroCycle tr > :last-child {
+    min-width: 125px;
+  }
+}
+.chartBook [data-activity='interest-burden'] .finLegend span:before {
+  background: #d6ae70;
+}
+.chartBook :is([data-activity='fx-export-import'], [data-activity='decision-review']) .gain {
+  color: #c34d50;
+}
+.chartBook
+  :is(
+    [data-activity='fx-export-import'],
+    [data-activity='decision-review'],
+    [data-activity='diversification-shock'],
+    [data-activity='portfolio-risk-paths']
+  )
+  .loss {
+  color: #426da8;
+}
+[data-theme='dark']
+  .chartBook
+  :is([data-activity='fx-export-import'], [data-activity='decision-review'])
+  .gain {
+  color: #ff9699;
+}
+[data-theme='dark']
+  .chartBook
+  :is(
+    [data-activity='fx-export-import'],
+    [data-activity='decision-review'],
+    [data-activity='diversification-shock'],
+    [data-activity='portfolio-risk-paths']
+  )
+  .loss {
+  color: #90baff;
+}
+.readerBody .chartBook .macroTable table {
+  width: 100%;
+  table-layout: auto;
+}
+.readerBody .chartBook .macroTable :is(th, td) {
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+}
+.readerBody .chartBook .macroTable th {
+  text-align: left;
+}
+.readerBody .chartBook .macroTable thead th {
+  background: var(--wash);
+  color: var(--brand);
+}
+.readerBody .chartBook .macroTable :is(th, td):first-child {
+  width: auto;
+}
+@media (max-width: 600px) {
+  .readerBody .chartBook .macroTable :is(th, td) {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+  .readerBody .chartBook .macroCycle .macroTable :is(td, th) {
+    min-width: 45px;
+  }
+  .readerBody .chartBook .macroCycle .macroTable tr > :is(:nth-child(2), :last-child) {
+    min-width: 125px;
+  }
+}

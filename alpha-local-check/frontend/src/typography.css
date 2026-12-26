@@ -1,0 +1,27 @@
+/* Official Wanted Sans 1.0.3, distributed under SIL OFL 1.1 (assets/fonts/OFL.txt). */
+@font-face {
+ font-family: 'Wanted Sans Variable';
+ src: url('./assets/fonts/WantedSansVariable.woff2') format('woff2');
+ font-style: normal;
+ font-weight: 400 1000;
+ font-display: swap;
+}
+:root {
+ --font-sans: 'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ font-family: var(--font-sans);
+ font-weight: 400;
+}
+button,input,select,textarea,dialog {font-family:inherit}
+h1,h2,h3 {font-weight:700}
+.lp .lpHero h1 {font-weight:800}
+.lp .storyLines p {font-weight:750}
+.lp h2,.lp .castCopy h3,.ixProfile h2,.ixSelector b {font-weight:700}
+.lrCourse h3,.briefCopy h3,.weeklyGrid h3 {font-weight:600}
+header.bar nav>a,header.bar .navGroup>button,.lp .lpNav nav a,.bar .drop a {font-weight:500}
+header.bar nav>a.current,header.bar .navGroup>button.current,.lp .lpNav nav a[aria-current],.bar .drop a[aria-current] {font-weight:600}
+.bar .drop a {white-space:nowrap}
+.app .primary,.app .secondary,.lp .lpGold,.lp .lpGhost,.lp .lpSmallCta,.loginPage .googleEntry {font-weight:600}
+.app p,.lp p:not(.storyLines p),.loginPage p {line-height:1.65}
+progress,table,svg text,.progress,.lrProgress,.lrUnit>b,.weeklyMeta,.market small {font-variant-numeric:tabular-nums}
+.progress b,.lrProgress b,.lrUnit>b {font-weight:650}
+table td,svg text {font-weight:500}

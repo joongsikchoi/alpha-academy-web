@@ -1,0 +1,9 @@
+@import "./typography.css";
+:root{
+ --brand:#67408B;--press:#50316E;--hover:#593578;--wash:#F3EDF8;
+ --paper:#FFFFFF;--neutral:#F7F7F7;--text:#333333;--secondary-text:#666666;--rule:#E5E5E5;--button-text:#fff
+}
+:root[data-theme=dark]{
+ --brand:#AE91CF;--press:#765493;--hover:#C8ACDF;--wash:#342C3D;
+ --paper:#26232C;--neutral:#1B1920;--text:#EDEAF0;--secondary-text:#B8B2C0;--rule:#3B3543;--button-text:#1B1920;color-scheme:dark
+}

@@ -1,0 +1,200 @@
+{
+ "persona": "burry",
+ "version": "v1",
+ "as_of": "2026-11-24",
+ "note": "버리 관점의 한국 종목 점검 기준. 미국 13F 신규 편입 분석(ai-status/버리_신규편입모델_실험.md)에서 방향이 확인된 3조건(C1~C3)을 핵심으로 고정. 기준선 숫자는 팀이 정한 교육용 값이며 버리 본인이 밝힌 기준이 아님. 13F 모델 점수·순위는 쓰지 않고 노출하지 않음.",
+ "criteria": [
+  {
+   "key": "drawdown_52w",
+   "id": "C1",
+   "role": "core",
+   "label": "52주 고점 대비 낙폭",
+   "metric": "종가 ÷ 52주 최고 종가 - 1 (%)",
+   "rule": "<=",
+   "threshold": -30,
+   "why": "시장이 크게 비관했는가. 미국 13F에서 규모 통제 후 최근 1년 시총이 많이 빠진 3분위 편입률 0.26% vs 덜 빠진 3분위 0.18%",
+   "source": "ai-status/버리_신규편입모델_실험.md; knowledge/00-project-context.md 2-2(버리: 고점 대비 낙폭)",
+   "data": "backend/data_init/daily_price_2024-2026.csv.gz",
+   "data_status": "보유"
+  },
+  {
+   "key": "pbr",
+   "id": "C2",
+   "role": "core",
+   "label": "PBR",
+   "metric": "KRX PBR (배)",
+   "rule": "<",
+   "threshold": 1.0,
+   "why": "장부 자산 가치보다 싸게 거래되는가. 미국 13F 대형주 안 B/M 상위 3분위 편입률 0.26% vs 하위 0.20%",
+   "source": "ai-status/버리_신규편입모델_실험.md; knowledge/claude/05-detail-4-education.md 2-4(버리 렌즈: PBR)",
+   "data": "quant/data/raw/pbr.parquet",
+   "data_status": "보유",
+   "na_when": "PBR<=0 또는 없음"
+  },
+  {
+   "key": "profitable",
+   "id": "C3",
+   "role": "core",
+   "label": "흑자(PER 산출)",
+   "metric": "KRX PER (배), 0 이하·없음은 적자 또는 미산출",
+   "rule": ">",
+   "threshold": 0,
+   "why": "가치 함정 1차 점검. 미국 13F 이익수익률 상위 3분위 0.31% vs 하위 0.14%, 적자 계수 음(-). 한국 저PBR 상위권에 적자 기업이 섞여 흑자 조건을 따로 둠",
+   "source": "ai-status/버리_신규편입모델_실험.md",
+   "data": "quant/data/raw/pbr.parquet",
+   "data_status": "보유"
+  },
+  {
+   "key": "marcap_pct",
+   "id": "F1",
+   "role": "filter",
+   "label": "시가총액 규모",
+   "metric": "전 종목 시총 백분위 (%)",
+   "rule": ">=",
+   "threshold": 30,
+   "why": "버리 13F는 대형·유동성 높은 종목 위주. 시총 하위 30%·거래정지 종목은 근거 문장 대상에서 제외",
+   "source": "ai-status/버리_신규편입모델_실험.md; ai-status/재무추가_실험.md",
+   "data": "quant/data/raw/marcap.parquet",
+   "data_status": "보유"
+  },
+  {
+   "key": "roe",
+   "id": "S1",
+   "role": "supplementary",
+   "label": "ROE(근사)",
+   "metric": "PBR ÷ PER × 100 (%)",
+   "rule": ">=",
+   "threshold": 5,
+   "why": "낮은 PBR이 낮은 자본수익성 때문인지 확인(팀 설정 참고선)",
+   "source": "팀 설정, 6인 공통 ROE 근사식",
+   "data": "quant/data/raw/pbr.parquet",
+   "data_status": "보유",
+   "na_when": "PER<=0"
+  },
+  {
+   "key": "revenue_growth",
+   "id": "S2",
+   "role": "supplementary",
+   "label": "매출 추이",
+   "metric": "DART 매출 2023→2025 변화율 (%)",
+   "rule": ">",
+   "threshold": -10,
+   "why": "낙폭이 일시적 비관인지 실제 사업 축소인지 가르는 단서",
+   "source": "quant/data/raw/dart_fin.parquet",
+   "data": "quant/data/raw/dart_fin.parquet",
+   "data_status": "보유"
+  },
+  {
+   "key": "debt_ratio",
+   "id": "S3",
+   "role": "supplementary",
+   "label": "부채비율(근사)",
+   "metric": "(최근 사업연도 자산총계 - BPS×주식 수) ÷ (BPS×주식 수) × 100 (%)",
+   "rule": "<=",
+   "threshold": 200,
+   "why": "판단이 맞아도 비관이 풀릴 때까지 버틸 체력(팀 설정 참고선). 금융업은 구조상 높게 나옴",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4(버리 렌즈: 부채); Michael Lewis, The Big Short (2010)",
+   "data": "dart_fin.parquet assets + pbr.parquet BPS + marcap.parquet shares",
+   "data_status": "보유",
+   "na_when": "자산·BPS 없음"
+  },
+  {
+   "key": "fcf_yield",
+   "id": "S4",
+   "role": "supplementary",
+   "label": "FCF 수익률",
+   "metric": "(영업현금흐름 - CAPEX) ÷ 시총 (%)",
+   "rule": ">",
+   "threshold": 0,
+   "why": "이익이 실제 현금으로 남는가",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4(버리 렌즈: FCF 수익률)",
+   "data": "영업현금흐름 미수집(dart_fin에 CAPEX만 있음)",
+   "data_status": "미보유",
+   "na_when": "항상 → 확인 질문으로 처리"
+  },
+  {
+   "key": "pbr_high",
+   "id": "W1",
+   "role": "warning",
+   "label": "높은 PBR(과열 경계)",
+   "metric": "KRX PBR (배)",
+   "rule": ">=",
+   "threshold": 3,
+   "why": "미래 기대가 가격에 많이 반영됨",
+   "source": "SEC EDGAR 13F-HR, Scion Asset Management CIK 0001649339 (data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx) PUT 기록(2021 TSLA·ARKK, 2023-Q2 SPY·QQQ, 2025-Q3 PLTR·NVDA)",
+   "data": "quant/data/raw/pbr.parquet",
+   "data_status": "보유"
+  },
+  {
+   "key": "pos_52w",
+   "id": "W2",
+   "role": "warning",
+   "label": "52주 범위 상단",
+   "metric": "(종가-52주 최저) ÷ (52주 최고-52주 최저) × 100 (%)",
+   "rule": ">=",
+   "threshold": 80,
+   "why": "최근 상승이 이익에서 왔는지 분위기에서 왔는지 확인",
+   "source": "knowledge/claude/05-detail-4-education.md 실습실(버리의 눈: 52주 위치)",
+   "data": "backend/data_init/daily_price_2024-2026.csv.gz",
+   "data_status": "보유"
+  },
+  {
+   "key": "missed_risk_catalyst",
+   "id": "Q1",
+   "role": "question",
+   "label": "시장이 놓친 위험이나 촉매",
+   "metric": "사용자 답변",
+   "rule": "question",
+   "threshold": null,
+   "why": "버리 렌즈의 핵심 질문",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4",
+   "data": "-",
+   "data_status": "질문"
+  }
+ ],
+ "output_rule": "핵심 3조건(C1~C3) 충족 개수와 근거 문장만 보여 주고 점수·순위는 쓰지 않는다. 3개 충족이면 '버리의 과거 공시 행동 패턴과 닮은 편'이라고만 표현한다.",
+ "principles": [
+  {
+   "doc_id": "BUR-P01",
+   "title": "역발상",
+   "summary": "시장이 크게 비관해 가격이 많이 빠진 자산에서 가격과 가치의 괴리를 찾는다. 떨어졌다는 사실보다 시장이 틀렸을 근거가 있는지가 핵심이다.",
+   "source": "guide/LLM페르소나_작업_가이드라인.docx 2장; ai-status/버리_신규편입모델_실험.md"
+  },
+  {
+   "doc_id": "BUR-P02",
+   "title": "자산 가치 확인",
+   "summary": "장부 가치보다 낮은 가격을 출발점으로 보되, 장부의 자산이 실제로 그 가치에 팔릴 수 있는지 확인한다.",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4; ai-status/버리_신규편입모델_실험.md"
+  },
+  {
+   "doc_id": "BUR-P03",
+   "title": "이익과 현금",
+   "summary": "많이 빠진 저평가 기업이라도 이익과 잉여현금흐름이 남는지 본다. 적자 저PBR은 자본이 줄면서 계속 싸게 남을 수 있다.",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4; ai-status/버리_신규편입모델_실험.md"
+  },
+  {
+   "doc_id": "BUR-P04",
+   "title": "부채와 버틸 체력",
+   "summary": "판단이 맞아도 시점이 늦으면 버티기 어렵다. 부채가 많으면 비관이 풀리기 전에 무너질 수 있다.",
+   "source": "Michael Lewis, The Big Short (2010); knowledge/claude/05-detail-4-education.md 2-3"
+  },
+  {
+   "doc_id": "BUR-P05",
+   "title": "자본 배분 촉매",
+   "summary": "주가가 가치보다 낮을 때 자사주 매입은 남은 주주의 몫을 키운다. 2019년 게임스톱·Tailored Brands에 자사주 매입 확대를 요구한 공개 기록이 있다.",
+   "source": "Market Folly 2019-08 (https://www.marketfolly.com/2019/08/dr-michael-burry-long-gamestop-sends.html); SEC SC 13D 2020 (https://www.sec.gov/Archives/edgar/data/1649339/000090514820000491/efc20-335_sc13d.htm); GuruFocus 2019 (https://www.gurufocus.com/news/936498/michael-burry-asks-tailored-brands-to-cut-the-dividend-and-up-buybacks)"
+  },
+  {
+   "doc_id": "BUR-P06",
+   "title": "과열 경계",
+   "summary": "인기 자산이 크게 오른 뒤 13F에 PUT이 여러 번 나왔다(2021 TSLA·ARKK, 2023-Q2 SPY·QQQ, 2025-Q3 PLTR·NVDA). 기대가 가격에 과하게 반영됐는지 의심한다.",
+   "source": "SEC EDGAR 13F-HR, Scion Asset Management CIK 0001649339 (data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx)"
+  },
+  {
+   "doc_id": "BUR-P07",
+   "title": "핵심 질문",
+   "summary": "시장이 놓친 위험이나 촉매는 무엇인가?",
+   "source": "knowledge/claude/05-detail-4-education.md 2-4"
+  }
+ ]
+}

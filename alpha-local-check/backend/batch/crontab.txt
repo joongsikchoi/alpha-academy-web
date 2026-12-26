@@ -1,0 +1,17 @@
+# EC2 #2 (alpha-batch) crontab — 서버 시간대는 Asia/Seoul로 설정 (sudo timedatectl set-timezone Asia/Seoul)
+# EC2는 08:30 수동 시작 ~ 18:00 자동 중지. 모든 작업이 이 안(08:30~17:55)에 있다. 야간 작업 없음.
+# 아침 기동 때 deploy/on_boot.sh가 백업 + 놓친 수집·체결 따라잡기 + 밀린 handoff 적재를 한다.
+B=/home/ubuntu/backend
+PY=/home/ubuntu/backend/.venv/bin/python
+# Ⓐ+Ⓑ 평일 15:50 수집 → 끝나면 바로 종가 체결 (수집이 늦어도 체결이 먼저 돌지 않게 한 줄로 묶음)
+50 15 * * 1-5  cd $B && $PY batch/collect_market.py >> logs/collect.log 2>&1; $PY batch/fill_orders.py >> logs/fill.log 2>&1; $PY batch/make_briefing.py >> logs/briefing.log 2>&1
+# 안전망: 16:20 체결 한 번 더 (수집이 실패했다가 수동으로 다시 돌린 날 대비. 이미 처리된 주문은 건너뜀)
+20 16 * * 1-5  cd $B && $PY batch/fill_orders.py >> logs/fill.log 2>&1
+# ⑥·Ⓔ handoff 적재 + 자동 검사: 5분마다 (주간 결과·일일 브리핑)
+# 브리핑 해설 다시 시도: 이미 만든 인물은 건너뛴다 (.env 에 BRIEFING_AI=1 일 때만 동작)
+30 16 * * 1-5  cd $B && $PY batch/make_briefing.py >> logs/briefing.log 2>&1
+0 17 * * 1-5  cd $B && $PY batch/make_briefing.py >> logs/briefing.log 2>&1
+*/5 8-17 * * 1-5  cd $B && $PY batch/ingest_handoff.py >> logs/ingest.log 2>&1
+# 주 1회 의견 카드 (.env 에 CARDS_AI=1 일 때만). 주간 논쟁(make_debate.py)은 Docker 배포에서만 돈다: docker/crontab.docker.txt
+10 16 * * 5  cd $B && $PY batch/make_cards.py >> logs/weekly.log 2>&1
+10 17 * * 5  cd $B && $PY batch/make_cards.py >> logs/weekly.log 2>&1

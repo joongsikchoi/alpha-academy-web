@@ -1,0 +1,46 @@
+# 알파 아카데미 웹 + API.  이 폴더(docker/) 옆에 backend/ 와 frontend/ 가 있어야 한다.
+#   로컬:  docker compose up -d --build      → http://localhost:8080
+#   배포:  compose.prod.yml 따로 사용 (docker/README.md)
+name: alpha
+
+services:
+  api:
+    build: ../backend
+    image: alpha-api:latest
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DB_URL: ${DB_URL:-sqlite:////data/local.db}   # 로컬 기본은 SQLite (data/local.db)
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}   # docker/.env 에 넣으면 읽힌다
+      WORKERS: ${WORKERS:-1}
+    volumes:
+      - ./data:/data          # SQLite 파일 자리 (MySQL/RDS면 안 쓴다)
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+
+  web:
+    build: ../frontend
+    image: alpha-web:latest
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+  # 배치 작업(수집·체결·handoff 적재)용. 상시 실행하지 않고 cron에서 한 번씩 돌린다:
+  #   docker compose run --rm batch python batch/fill_orders.py
+  batch:
+    image: alpha-api:latest
+    profiles: [batch]
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      DB_URL: ${DB_URL:-sqlite:////data/local.db}
+    volumes:
+      - ./data:/data
+      - ./logs:/app/logs
+      - ../backend/data_init:/app/data_init:ro   # 초기 적재 파일 (load_stocks·load_history)
+    command: ["python", "-c", "print('docker compose run --rm batch python batch/<작업>.py 로 실행')"]

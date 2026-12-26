@@ -1,0 +1,37 @@
+{
+  "persona": "dennis",
+  "name": "리처드 데니스",
+  "track": "quant",
+  "version": "v1",
+  "as_of": "2026-12-03",
+  "label": "한국 주식·매수 전용 각색판 (원래는 선물 롱·숏 규칙)",
+  "note": "퀀트 페르소나라 기준은 규칙 엔진(quant/src/dennis.py) 규칙을 그대로 쓴다. 파라미터는 원래 값 고정, 최적화하지 않음. 기준 충족은 매수 신호가 아니라 '규칙 조건 충족'으로만 표기한다. AI 필터 점수는 사용자에게 노출하지 않는다.",
+  "criteria": [
+    {"id": "D-C1", "name": "변동성 N", "metric": "20일 ATR, N_t = (19*N_{t-1} + TR_t)/20, TR = max(고가-저가, |고가-전일종가|, |저가-전일종가|)", "threshold": "기준선 아님(계산값)", "source": "quant/src/dennis.py (turtle_n); design/quant-ai-integrated-design.md 3-1"},
+    {"id": "D-C2", "name": "20일 고가 돌파 (규칙 조건 충족)", "metric": "종가 > 직전 20거래일(당일 제외) 최고가", "threshold": "충족/미충족", "source": "quant/src/dennis.py; https://tradingwithrayner.com/turtle-trading-rules"},
+    {"id": "D-C3", "name": "가상 시작 시점", "metric": "조건 충족 다음 거래일 시가", "threshold": "당일 종가 사용 금지(미래 정보 누출 방지)", "source": "design/quant-ai-integrated-design.md 3-1"},
+    {"id": "D-C4", "name": "위험 관리 기준선", "metric": "가상 시작가 − 2N (N은 조건 충족일 값)", "threshold": "장중 저가가 닿으면 종료(갭 하락이면 시가)", "source": "quant/src/dennis.py; https://tradingwithrayner.com/turtle-trading-rules"},
+    {"id": "D-C5", "name": "규칙 종료선", "metric": "종가 < 직전 10거래일(당일 제외) 최저가", "threshold": "다음 거래일 시가에 종료", "source": "quant/src/dennis.py"},
+    {"id": "D-C6", "name": "단위", "metric": "1건 = 1단위, 피라미딩 없음, 보유 중 새 조건 충족 무시", "threshold": "고정", "source": "design/quant-ai-integrated-design.md 3-1"},
+    {"id": "D-C7", "name": "대상 제외", "metric": "종가 1,000원 미만, 20일 평균 거래대금 1억 원 미만, 거래량 0(거래정지)일", "threshold": "제외", "source": "quant/reports/quant-backtest-report.md 1장"},
+    {"id": "D-C8", "name": "거래비용", "metric": "수수료 편도 0.015% + 매도세 0.20% + 슬리피지 편도 0.10%", "threshold": "왕복 약 0.43% (2배 민감도 병행)", "source": "design/quant-ai-integrated-design.md 3-3"}
+  ],
+  "reference_stats": {
+    "period": "2015-01-02 ~ 2026-11-20, 보통주 3,068개(상장폐지 434 포함), 네이버 수정주가",
+    "trades": 78319, "win_rate": 0.239, "payoff": 2.77, "profit_factor": 0.87, "avg_net": -0.0074,
+    "top10pct_profit_share": 0.86, "hold_days_median": 13,
+    "corr_year_avgnet_vs_kosdaq": 0.93,
+    "source": "quant/reports/quant-backtest-report.md v1.1 2장; quant/reports/dennis_backtest.json"
+  },
+  "principles": [
+    {"id": "D-P1", "text": "데니스는 성공적인 트레이딩은 가르칠 수 있다고 믿었고, 윌리엄 에크하르트와의 논쟁을 결론짓기 위해 1983·1984년 12월 두 기수 23명을 2주간 교육했다(터틀 실험).", "source": "https://en.wikipedia.org/wiki/Richard_Dennis"},
+    {"id": "D-P2", "text": "추세추종은 가격을 예측하지 않고, 이미 생긴 가격 움직임(20일 고가 돌파)을 확인한 뒤 따라가며, 추세가 꺾이면(10일 저가 이탈) 빠져나온다.", "source": "https://tradingwithrayner.com/turtle-trading-rules; quant/src/dennis.py"},
+    {"id": "D-P3", "text": "손실 한도는 종목 변동성에 맞춰 시작 전에 정한다(시작가 − 2N).", "source": "https://tradingwithrayner.com/turtle-trading-rules; design/quant-ai-integrated-design.md 3-1"},
+    {"id": "D-P4", "text": "추세추종은 승률이 낮고 손익비가 큰 구조다. 한국 재현에서도 승률 23.9%, 손익비 2.77, 이익의 86%가 상위 10% 거래에서 나왔다.", "source": "quant/reports/quant-backtest-report.md 2-1"},
+    {"id": "D-P5", "text": "백테스트상 터틀 규칙 성과는 1986년 이후 크게 떨어졌고 1996~2009년은 거의 정체였다는 언급이 있다.", "source": "https://en.wikipedia.org/wiki/Richard_Dennis"},
+    {"id": "D-P6", "text": "매수 전용판은 하락장에서 이익을 낼 수단이 없다. 한국 재현에서 연도별 거래당 순수익과 KOSDAQ 연수익률 상관은 0.93이었다.", "source": "quant/reports/quant-backtest-report.md 2-2"},
+    {"id": "D-P7", "text": "규칙 결과를 다시 평가한 AI 필터 분석에서 개별 종목보다 시장 국면(KOSPI 20일 변동성·60일 수익률, KOSDAQ 20일 변동성)이 더 중요하게 나왔다.", "source": "quant/reports/quant-backtest-report.md 2-5; quant/results/dennis/feature_importance.csv"},
+    {"id": "D-P8", "text": "1987년 블랙먼데이 때 약 1천만 달러, 1987~88년 합계 약 5천만 달러 손실이 보도됐고 1988년 봄 고객 자금 운용에서 물러났다.", "source": "https://en.wikipedia.org/wiki/Richard_Dennis"}
+  ],
+  "display_rules": "design/quant-ai-integrated-design.md 7장: '매매 신호'→'규칙 조건 충족', '진입/청산'→'규칙상 시작/종료 시점', '손절선'→'위험 관리 기준선', 성공 확률·예측 점수 미표시, 과거 결과엔 기준 기간·비용 가정·'과거 성과는 미래 수익을 보장하지 않음' 표시"
+}

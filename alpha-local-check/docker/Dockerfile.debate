@@ -1,0 +1,10 @@
+# 주간 '대가들의 논쟁' 작업 전용 이미지(batch 서버만). alpha-api 위에 논쟁 생성기(alpha-persona-gemini)를 얹는다.
+#   docker build -f docker/Dockerfile.debate -t alpha-debate:latest alpha-persona-gemini   (alpha-api 를 먼저 빌드)
+FROM alpha-api:latest
+USER root
+RUN pip install --no-cache-dir pandas==2.3.0 numpy==2.0.2 requests==2.32.5
+COPY src /persona/src
+COPY data /persona/data
+USER alpha
+ENV DEBATE_HOME=/persona
+CMD ["python", "batch/make_debate.py"]

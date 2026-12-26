@@ -1,0 +1,62 @@
+{
+  "task": "asness",
+  "features": [
+    "mom",
+    "mom_pct",
+    "ret1m",
+    "ret3m",
+    "ret6m",
+    "vol60",
+    "pos_52w",
+    "log_tv60",
+    "kospi_ret1m",
+    "kospi_ret12m",
+    "kospi_above_ma200",
+    "kospi_vol60",
+    "kosdaq_ret1m",
+    "kosdaq_ret12m",
+    "kosdaq_above_ma200",
+    "kosdaq_vol60",
+    "PBR",
+    "value_pct",
+    "combo_pct",
+    "log_mcap"
+  ],
+  "label": "y",
+  "folds": 7,
+  "seconds": 44.7,
+  "prauc_lgbm_mean": 0.5420645947556334,
+  "prauc_lgbm_std": 0.027389714564854985,
+  "prauc_logit_mean": 0.5447569103391489,
+  "pos_rate_mean": 0.4993030328147879,
+  "lgbm_beats_logit_folds": 2,
+  "lgbm_beats_base_folds": 7,
+  "A_all": {
+    "n": 5289.142857142857,
+    "months": 11.571428571428571,
+    "avg_month_net": 0.009018106599775385,
+    "avg_month_excess": 0.0011071699548980288,
+    "sharpe_excess": 0.026084293012556974,
+    "hit_excess": 0.41269841269841273,
+    "test_year": 2023.0
+  },
+  "B_all": {
+    "n": 5289.142857142857,
+    "months": 11.571428571428571,
+    "avg_month_net": 0.008906279076870372,
+    "avg_month_excess": 0.0009953424319930567,
+    "sharpe_excess": 0.021892889986695092,
+    "hit_excess": 0.4642857142857143,
+    "test_year": 2023.0
+  },
+  "top_features": [
+    "vol60",
+    "log_mcap",
+    "ret3m",
+    "kospi_ret12m",
+    "ret1m",
+    "PBR",
+    "pos_52w",
+    "kosdaq_ret1m"
+  ]
+}

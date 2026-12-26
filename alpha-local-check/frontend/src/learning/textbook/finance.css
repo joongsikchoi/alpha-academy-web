@@ -1,0 +1,68 @@
+.financeBook .finFigure { max-width:760px }
+.financeBook .finFigure dialog { text-align:left; color:var(--text); font-size:16px }
+.financeBook .finFigure .exCanvas img { max-width:none }
+.financeBook .finGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:12px 0 18px }
+.financeBook .finGrid.wash { background:var(--wash) }
+.financeBook .finNeutral { padding:18px; border-radius:8px; background:var(--quiet) }
+.financeBook .finMetric { text-align:center; margin:8px 0 }
+.financeBook .finMetric b { display:block; font-size:26px; line-height:1.5 }
+.financeBook .finOutput { border-top:1px solid var(--rule); padding-top:18px }
+.financeBook .finOutput small { margin-top:10px }
+.financeBook .finOutput .primary { margin:0 auto }
+.financeBook .finTrack { height:14px; border-radius:4px; overflow:hidden; background:var(--rule) }
+.financeBook .finTrack div { height:100%; background:var(--brand) }
+.financeBook .finBars { display:grid; gap:10px; margin:14px 0 20px }
+.financeBook .finBars>div>div:first-child,.financeBook .finLegend { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.financeBook .finBars b { margin-left:auto }
+.financeBook .stack { margin:18px 0 6px; background:var(--brand) }
+.financeBook .finLegend span:before { content:''; display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:3px; background:var(--brand) }
+.financeBook [data-color=gold],.financeBook .finLegend span:first-child:before { background:#D6AE70 }
+.financeBook [data-color=lavender] { background:#B9A3D1 }
+.financeBook .finOptions,.financeBook .finFormula { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.financeBook .finOptions button,.financeBook .finFormula b { background:var(--wash); color:var(--brand); padding:10px 16px; border-radius:8px; border:none; font-weight:600 }
+.financeBook .finOptions button[aria-pressed=true],.financeBook .finFormula b:last-child { background:#67408b; color:white }
+.financeBook .finFormula { justify-content:center; margin:16px 0 }
+.financeBook .finBasis button[aria-expanded] { display:block; width:100%; background:var(--paper); color:var(--text); text-align:left; padding:14px; margin:12px 0; border:1px solid var(--rule); border-radius:8px; line-height:1.7 }
+.financeBook .finBasis button[aria-expanded=true] { border-color:var(--brand); background:var(--wash) }
+.financeBook .finBasis button span { display:block; margin-top:8px }
+.financeBook .finSteps { margin:24px 0 }
+.financeBook .finSteps>div { display:flex; align-items:center; background:var(--wash); border-radius:8px; padding:12px 18px; position:relative; gap:16px; margin:0 0 26px }
+.financeBook .finSteps b { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:4px; background:#50316e; color:#fff }
+.financeBook .finSteps>div:nth-child(2) b { background:#67408b }
+.financeBook .finSteps>div:nth-child(3) b { background:#b9a3d1; color:#26232c }
+.financeBook .finSteps>div:nth-child(4) b { background:#fff; color:#67408b }
+.financeBook .finSteps svg { position:absolute; left:25px; bottom:-22px; color:var(--secondary-text) }
+@media(max-width:650px){
+  .financeBook .finGrid { grid-template-columns:1fr; gap:8px }
+  .financeBook .finFormula { flex-direction:column; gap:2px }
+  .financeBook .finMetric b { font-size:24px }
+  .financeBook .slider>span { flex-wrap:wrap; gap:4px }
+  .financeBook .slider>span b { margin-left:auto }
+}
+.readerBody .financeBook .statementList table { width:100%; min-width:740px; table-layout:fixed }
+.readerBody .financeBook .statementList :is(th,td) { min-width:0; text-align:left; padding:12px; white-space:normal; border:1px solid #e5e5e5; background:transparent; color:inherit }
+.readerBody .financeBook .statementList thead th { background:#f3edf8; color:#67408b }
+.financeBook .statementList tbody tr { background:white }
+.financeBook .statementList tbody tr:nth-child(even) { background:#fafafa }
+.financeBook .statementList svg { margin-right:8px; vertical-align:middle }
+[data-theme=dark] .financeBook .statementList tbody tr { background:var(--paper) }
+[data-theme=dark] .financeBook .statementList tbody tr:nth-child(even) { background:var(--quiet) }
+[data-theme=dark] .readerBody .financeBook .statementList thead th { background:var(--wash); color:var(--brand) }
+[data-theme=dark] .readerBody .financeBook .statementList :is(td,th) { border-color:var(--rule) }
+.financeBook .statementTip { border-left:3px solid var(--brand); padding-left:16px }
+.financeBook .assetSplit { display:flex; text-align:center; margin:12px 0; border-radius:6px; overflow:hidden }
+.financeBook .assetSplit b { padding:12px 0; color:white; background:#67408b }
+.financeBook .assetSplit b:first-child { background:#d6ae70; color:#292330 }
+.readerBody .financeBook .yearComparison table { width:100%; min-width:560px }
+.readerBody .financeBook .yearComparison :is(td,th):not(:first-child) { text-align:right; font-variant-numeric:tabular-nums }
+.readerBody .financeBook .perBasis table { width:100%; min-width:440px }
+.financeBook :is(.movingMetrics,.fixedMetrics) { text-align:center }
+@media(min-width:651px){
+  .financeBook .fixedMetrics { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+.movingMetrics [data-direction=up]{--direction:#C34D50}
+.movingMetrics [data-direction=down]{--direction:#426DA8}
+.movingMetrics [data-direction=flat]{--direction:var(--brand)}
+[data-theme=dark] .movingMetrics [data-direction=up]{--direction:#ff999c}
+[data-theme=dark] .movingMetrics [data-direction=down]{--direction:#96c1ff}
+.financeBook .movingMetrics [data-direction] b{color:var(--direction)}

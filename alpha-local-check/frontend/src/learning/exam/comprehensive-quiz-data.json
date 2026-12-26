@@ -1,0 +1,1668 @@
+{
+  "version": "final-v1",
+  "passScore": 70,
+  "sets": [
+    {
+      "id": "A",
+      "questions": [
+        {
+          "id": "final-A01",
+          "order": 1,
+          "points": 5,
+          "lessons": [
+            "1-5",
+            "2-7"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 1,
+          "type": "choice",
+          "text": "A씨는 예수금이 300만 원인데 월요일에 500만 원어치 주식을 샀다(미수거래). 공휴일이 없을 때, 모자란 200만 원을 채워야 하는 날과 채우지 못했을 때 일어나는 일로 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-A01-1",
+              "text": "월요일 당일 — 신용거래로 자동 전환된다"
+            },
+            {
+              "id": "final-A01-2",
+              "text": "수요일 — 증권사가 주식을 강제로 판다(반대매매)"
+            },
+            {
+              "id": "final-A01-3",
+              "text": "다음 주 월요일 — 이자만 붙고 주식은 그대로 둔다"
+            },
+            {
+              "id": "final-A01-4",
+              "text": "화요일 — 배당을 받을 수 없게 된다"
+            }
+          ],
+          "answer": "final-A01-2",
+          "explanation": "미수는 결제일(T+2)까지 채워야 하고, 못 채우면 반대매매로 손실이 확정될 수 있다."
+        },
+        {
+          "id": "final-A02",
+          "order": 2,
+          "points": 5,
+          "lessons": [
+            "2-6",
+            "9-4",
+            "11-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 2,
+          "type": "choice",
+          "text": "백테스트 결과에서 최대 낙폭(MDD)이 −40%로 나왔다. 그 바닥에서 직전 고점까지 회복하려면 필요한 수익률은?",
+          "choices": [
+            {
+              "id": "final-A02-1",
+              "text": "+40%"
+            },
+            {
+              "id": "final-A02-2",
+              "text": "+50%"
+            },
+            {
+              "id": "final-A02-3",
+              "text": "약 +66.7%"
+            },
+            {
+              "id": "final-A02-4",
+              "text": "+80%"
+            }
+          ],
+          "answer": "final-A02-3",
+          "explanation": "0.4 ÷ (1 − 0.4) ≈ 0.667. MDD도 손실이라 회복에는 더 큰 수익률이 필요하다."
+        },
+        {
+          "id": "final-A03",
+          "order": 3,
+          "points": 5,
+          "lessons": [
+            "5-1",
+            "6-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 5,
+          "type": "choice",
+          "text": "적자인 플랫폼 기업 C사를 평가하는 방법으로 가장 알맞은 것은?",
+          "choices": [
+            {
+              "id": "final-A03-1",
+              "text": "PER이 음수이므로 가장 싼 종목으로 본다"
+            },
+            {
+              "id": "final-A03-2",
+              "text": "PER 대신 PSR, 매출총이익률, 현금 소진 속도를 함께 본다"
+            },
+            {
+              "id": "final-A03-3",
+              "text": "배당수익률만 본다"
+            },
+            {
+              "id": "final-A03-4",
+              "text": "적자 기업은 유상증자를 해도 기존 주주 지분이 희석되지 않는다"
+            }
+          ],
+          "answer": "final-A03-2",
+          "explanation": "유상증자를 하면 기존 주주 지분은 희석된다."
+        },
+        {
+          "id": "final-A04",
+          "order": 4,
+          "points": 5,
+          "lessons": [
+            "2-4",
+            "7-6",
+            "7-7"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 8,
+          "type": "choice",
+          "text": "같은 기간에 F종목은 10,000원 → 30,000원, G종목은 100,000원 → 200,000원이 됐다. 두 종목을 같은 금액 축의 일반 차트에 함께 그렸다. 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-A04-1",
+              "text": "G종목이 금액으로 더 많이 올랐으니 수익률도 더 높다"
+            },
+            {
+              "id": "final-A04-2",
+              "text": "F종목이 더 많이 올랐다(+200% 대 +100%). 일반 차트에서는 F종목의 상승이 작아 보여서, 수익률 비교 차트나 로그 차트로 봐야 드러난다"
+            },
+            {
+              "id": "final-A04-3",
+              "text": "1주 가격이 높은 G종목이 회사 규모도 더 크다"
+            },
+            {
+              "id": "final-A04-4",
+              "text": "두 종목의 수익률은 같다"
+            }
+          ],
+          "answer": "final-A04-2",
+          "explanation": "1주 가격은 규모나 수익률과 무관하다."
+        },
+        {
+          "id": "final-A05",
+          "order": 5,
+          "points": 5,
+          "lessons": [
+            "1-5",
+            "7-5",
+            "8-3"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 9,
+          "type": "choice",
+          "text": "몇 달 동안 9,000–10,000원에서 오르내리던 종목이 평소의 3배 거래량과 함께 10,500원이 됐다. 옳은 설명은?",
+          "choices": [
+            {
+              "id": "final-A05-1",
+              "text": "거래량이 크므로 앞으로 오를 것이 확실하다"
+            },
+            {
+              "id": "final-A05-2",
+              "text": "거래량이 크다는 것은 산 사람이 많다는 뜻이다"
+            },
+            {
+              "id": "final-A05-3",
+              "text": "저항을 돌파한 거래가 활발했던 움직임이지만, 거짓 돌파일 수도 있고 거래량만으로는 방향을 알 수 없다"
+            },
+            {
+              "id": "final-A05-4",
+              "text": "횡보 구간이 계속되고 있다"
+            }
+          ],
+          "answer": "final-A05-3",
+          "explanation": "거래량은 거래된 주식 수이고, 산 사람만이 아니라 판 사람도 같은 수만큼 있다. 이 움직임을 보고 놓칠까 봐 따라 사는 것은 FOMO다."
+        },
+        {
+          "id": "final-A06",
+          "order": 6,
+          "points": 5,
+          "lessons": [
+            "1-5",
+            "9-3"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 12,
+          "type": "choice",
+          "text": "H씨는 오른 종목은 평균 +4%에서 바로 팔고, 떨어진 종목은 평균 −12%까지 버티다 판다. 승률은 70%다(비용 무시). 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-A06-1",
+              "text": "승률이 70%이므로 전체로는 이익이다"
+            },
+            {
+              "id": "final-A06-2",
+              "text": "처분 효과에 해당하며, 손익비가 1/3이라 거래 1회당 기댓값은 −0.8%다"
+            },
+            {
+              "id": "final-A06-3",
+              "text": "확증 편향에 해당하며, 기댓값은 +2.8%다"
+            },
+            {
+              "id": "final-A06-4",
+              "text": "손익비는 3이다"
+            }
+          ],
+          "answer": "final-A06-2",
+          "explanation": "0.7 × 4 − 0.3 × 12 = −0.8. 이익은 빨리 확정하고 손실은 붙잡는 처분 효과가 손익비를 깎는다."
+        },
+        {
+          "id": "final-A07",
+          "order": 7,
+          "points": 5,
+          "lessons": [
+            "4-3",
+            "10-3"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 14,
+          "type": "choice",
+          "text": "I사가 보유한 달러 예금에서 원/달러 환율 상승으로 환차익이 생겼다. 이 환차익이 I사의 손익계산서에 미치는 영향으로 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-A07-1",
+              "text": "매출액이 늘어난다"
+            },
+            {
+              "id": "final-A07-2",
+              "text": "영업이익이 늘어난다"
+            },
+            {
+              "id": "final-A07-3",
+              "text": "영업외 손익으로 들어가, 영업이익은 그대로이고 당기순이익이 늘어난다"
+            },
+            {
+              "id": "final-A07-4",
+              "text": "손익계산서가 아니라 자본변동표에만 나타난다"
+            }
+          ],
+          "answer": "final-A07-3",
+          "explanation": "환차익·환차손은 영업외 손익의 예다. 예금에서 생긴 환차익은 본업의 매출이나 영업이익이 아니다."
+        },
+        {
+          "id": "final-A08",
+          "order": 8,
+          "points": 5,
+          "lessons": [
+            "10-2",
+            "11-2",
+            "11-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 15,
+          "type": "choice",
+          "text": "주식 60% / 채권 40%로 나눠 담은 바구니가 함께 크게 떨어졌다. 이런 일이 일어나기 쉬운 상황과 설명으로 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-A08-1",
+              "text": "성장이 예상보다 약할 때 — 기업 이익이 줄면 채권도 함께 약해지기 때문이다"
+            },
+            {
+              "id": "final-A08-2",
+              "text": "물가가 예상보다 크게 오를 때 — 주식과 일반 채권이 함께 약해질 수 있기 때문이다"
+            },
+            {
+              "id": "final-A08-3",
+              "text": "금리가 내려갈 때 — 채권 가격이 떨어지기 때문이다"
+            },
+            {
+              "id": "final-A08-4",
+              "text": "분산이 잘된 바구니는 함께 떨어지는 일이 없다"
+            }
+          ],
+          "answer": "final-A08-2",
+          "explanation": "이럴 때는 주식·채권만 나눠 담은 바구니도 함께 떨어진다. ① 성장이 약하면 주식은 약해지기 쉽지만, 금리가 내려가면서 채권은 득을 보기도 한다."
+        },
+        {
+          "id": "final-A09",
+          "order": 9,
+          "points": 5,
+          "lessons": [
+            "1-5",
+            "2-7",
+            "11-6"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 16,
+          "type": "choice",
+          "text": "정한 비중에서 조금만 벗어나도 매주 리밸런싱을 한다. 이 방식에서 가장 먼저 따져 봐야 할 점은?",
+          "choices": [
+            {
+              "id": "final-A09-1",
+              "text": "거래할 때마다 수수료와 세금이 붙어 비용이 쌓인다"
+            },
+            {
+              "id": "final-A09-2",
+              "text": "리밸런싱을 하면 시장 위험이 사라진다"
+            },
+            {
+              "id": "final-A09-3",
+              "text": "리밸런싱은 오른 종목의 비중을 더 키우는 것이다"
+            },
+            {
+              "id": "final-A09-4",
+              "text": "리밸런싱은 연 1회만 할 수 있다"
+            }
+          ],
+          "answer": "final-A09-1",
+          "explanation": "리밸런싱은 비중 원칙을 지키는 것이 목적이지만, 너무 잦으면 과잉 매매처럼 비용이 쌓인다."
+        },
+        {
+          "id": "final-A10",
+          "order": 10,
+          "points": 5,
+          "lessons": [
+            "1-5",
+            "3-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 19,
+          "type": "choice",
+          "text": "유명 투자자의 13F 보고서에 K종목이 새로 들어 있는 것을 보고 바로 따라 샀다. 이 판단의 약점이 <u>아닌</u> 것은?",
+          "choices": [
+            {
+              "id": "final-A10-1",
+              "text": "공개된 시점에는 이미 최대 45일 전의 정보다"
+            },
+            {
+              "id": "final-A10-2",
+              "text": "그 투자자가 지금도 K종목을 들고 있는지 알 수 없다"
+            },
+            {
+              "id": "final-A10-3",
+              "text": "공매도나 현금 비중은 나오지 않아 전체 그림을 알 수 없다"
+            },
+            {
+              "id": "final-A10-4",
+              "text": "13F는 한국 금융감독원이 공시하는 자료라 국내 종목만 나온다"
+            }
+          ],
+          "answer": "final-A10-4",
+          "explanation": "13F는 미국 서류다. 출처와 시점을 확인하지 않고 따라 사는 것은 소문 매매와도 닮았다."
+        },
+        {
+          "id": "final-A11",
+          "order": 11,
+          "points": 5,
+          "lessons": [
+            "4-4",
+            "4-5",
+            "4-6",
+            "6-1",
+            "6-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 21,
+          "type": "choice",
+          "text": "[사례 A] 사례 A의 자료로 뒷받침되는 판단은?",
+          "choices": [
+            {
+              "id": "final-A11-1",
+              "text": "순이익이 20X5년에 크게 늘었으므로 본업의 수익성이 좋아졌다"
+            },
+            {
+              "id": "final-A11-2",
+              "text": "PER이 높다는 것은 1주 가격이 비싸다는 뜻이다"
+            },
+            {
+              "id": "final-A11-3",
+              "text": "매출은 늘지만 이익률은 떨어지고, 영업활동 현금흐름이 마이너스로 돌아섰으며, 설비 투자에 모자란 현금을 차입으로 메우고 있다"
+            },
+            {
+              "id": "final-A11-4",
+              "text": "CAPEX가 크므로 나쁜 회사라고 결론 내릴 수 있다"
+            }
+          ],
+          "answer": "final-A11-3",
+          "explanation": "영업이익률 10 → 8 → 5%, 영업CF 120 → 60 → (40), 부채비율 60 → 100 → 150%. ①은 일회성 이익을 놓친 판단이다.",
+          "caseText": "사례 A — 누리배터리 (가상 회사)\n코스닥 상장, 2차전지 소재 제조사. 20X5년 사업보고서 공시일은 20X6년 3월 25일이다. 아래는 이 사업보고서에 실린 연결재무제표다(단위: 억 원).\n시장 자료 (20X6년 4월 1일): 주가 36,000원, 발행 주식 2,000만 주",
+          "images": [
+            {
+              "src": "/quiz-images/final/A1_재무상태표.png",
+              "title": "재무상태표",
+              "width": 1650,
+              "height": 1900
+            },
+            {
+              "src": "/quiz-images/final/A2_손익계산서.png",
+              "title": "손익계산서",
+              "width": 1650,
+              "height": 1398
+            },
+            {
+              "src": "/quiz-images/final/A3_현금흐름표.png",
+              "title": "현금흐름표",
+              "width": 1650,
+              "height": 1580
+            }
+          ]
+        },
+        {
+          "id": "final-A12",
+          "order": 12,
+          "points": 5,
+          "lessons": [
+            "6-5",
+            "10-1",
+            "10-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 22,
+          "type": "choice",
+          "text": "[사례 A] 20X6년 4월에 기준금리 인상 뉴스가 나왔다. 누리배터리에 불리하게 작용할 수 있는 이유를 모두 고른 것은?\nㄱ. 부채비율이 높아져 있어 이자 부담이 커질 수 있다\nㄴ. 높은 PER에 먼 미래의 성장 기대가 반영돼 있어, 현재 가치로 낮게 평가될 수 있다\nㄷ. 은행처럼 금리 상승기에 이익이 늘어나는 구조다\nㄹ. 영업활동 현금흐름이 마이너스라 앞으로도 돈을 빌려야 할 수 있고, 그때는 오른 금리로 빌리게 된다",
+          "choices": [
+            {
+              "id": "final-A12-1",
+              "text": "ㄱ, ㄴ"
+            },
+            {
+              "id": "final-A12-2",
+              "text": "ㄱ, ㄴ, ㄹ"
+            },
+            {
+              "id": "final-A12-3",
+              "text": "ㄴ, ㄷ"
+            },
+            {
+              "id": "final-A12-4",
+              "text": "ㄱ, ㄷ, ㄹ"
+            }
+          ],
+          "answer": "final-A12-2",
+          "explanation": "ㄱ·ㄹ은 이자 부담이 커지는 이유, ㄴ은 먼 미래 이익을 현재 가치로 낮게 평가하는 이유다. ㄷ은 은행에 해당한다.",
+          "caseText": "사례 A — 누리배터리 (가상 회사)\n코스닥 상장, 2차전지 소재 제조사. 20X5년 사업보고서 공시일은 20X6년 3월 25일이다. 아래는 이 사업보고서에 실린 연결재무제표다(단위: 억 원).\n시장 자료 (20X6년 4월 1일): 주가 36,000원, 발행 주식 2,000만 주",
+          "images": [
+            {
+              "src": "/quiz-images/final/A1_재무상태표.png",
+              "title": "재무상태표",
+              "width": 1650,
+              "height": 1900
+            },
+            {
+              "src": "/quiz-images/final/A2_손익계산서.png",
+              "title": "손익계산서",
+              "width": 1650,
+              "height": 1398
+            },
+            {
+              "src": "/quiz-images/final/A3_현금흐름표.png",
+              "title": "현금흐름표",
+              "width": 1650,
+              "height": 1580
+            }
+          ]
+        },
+        {
+          "id": "final-A13",
+          "order": 13,
+          "points": 5,
+          "lessons": [
+            "2-4",
+            "5-2",
+            "5-3"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 25,
+          "type": "multi",
+          "text": "주가 30,000원, 발행 주식 2,000만 주, 당기순이익 600억 원, 자본 4,000억 원인 회사가 있다.\n(1) ROE (2) PBR",
+          "stem": "주가 30,000원, 발행 주식 2,000만 주, 당기순이익 600억 원, 자본 4,000억 원인 회사가 있다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "ROE",
+              "answer": "15%",
+              "grading": {
+                "kind": "number",
+                "expected": 15,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "PBR",
+              "answer": "1.5배",
+              "grading": {
+                "kind": "number",
+                "expected": 1.5,
+                "unit": "배",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "600 ÷ 4,000. 시가총액 30,000 × 2,000만 = 6,000억, 6,000 ÷ 4,000. PER × ROE = 10 × 0.15 = 1.5로도 확인된다."
+        },
+        {
+          "id": "final-A14",
+          "order": 14,
+          "points": 5,
+          "lessons": [
+            "2-7"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 27,
+          "type": "multi",
+          "text": "1,000만 원에 산 주식을 1,100만 원에 팔았다. 매매 수수료는 살 때와 팔 때 각각 거래 금액의 0.1%, 증권거래세는 판 금액의 0.2%다(가상 비율).\n(1) 거래 비용 합계 (2) 비용을 빼고 실제로 남는 이익",
+          "stem": "1,000만 원에 산 주식을 1,100만 원에 팔았다. 매매 수수료는 살 때와 팔 때 각각 거래 금액의 0.1%, 증권거래세는 판 금액의 0.2%다(가상 비율).",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "거래 비용 합계",
+              "answer": "43,000원",
+              "grading": {
+                "kind": "number",
+                "expected": 43000,
+                "unit": "원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 1,
+                "expectedWon": 43000
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "비용을 빼고 실제로 남는 이익",
+              "answer": "957,000원",
+              "grading": {
+                "kind": "number",
+                "expected": 957000,
+                "unit": "원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 1,
+                "expectedWon": 957000
+              }
+            }
+          ],
+          "explanation": "매수 수수료 10,000 + 매도 수수료 11,000 + 거래세 22,000. 거래세는 판 금액에만 붙는다."
+        },
+        {
+          "id": "final-A15",
+          "order": 15,
+          "points": 5,
+          "lessons": [
+            "2-6",
+            "11-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 28,
+          "type": "multi",
+          "text": "주식 60% / 채권 20% / 현금 20%인 바구니에서 주식만 −25%가 되고 나머지는 그대로다.\n(1) 바구니 전체 수익률 (2) 원금을 회복하는 데 필요한 수익률(소수점 첫째 자리)",
+          "stem": "주식 60% / 채권 20% / 현금 20%인 바구니에서 주식만 −25%가 되고 나머지는 그대로다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "바구니 전체 수익률",
+              "answer": "−15%",
+              "grading": {
+                "kind": "number",
+                "expected": -15,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "원금을 회복하는 데 필요한 수익률(소수점 첫째 자리)",
+              "answer": "17.6%",
+              "grading": {
+                "kind": "number",
+                "expected": 17.6,
+                "unit": "%",
+                "precision": 1,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "0.6 × (−25%), 0.15 ÷ 0.85"
+        },
+        {
+          "id": "final-A16",
+          "order": 16,
+          "points": 5,
+          "lessons": [
+            "5-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 30,
+          "type": "multi",
+          "text": "주가가 8,000원인 회사의 가치를 L씨는 주당 12,000원, M씨는 주당 9,000원으로 추정했다. 각자의 안전마진은? (소수점 첫째 자리)\n(1) L씨 (2) M씨",
+          "stem": "주가가 8,000원인 회사의 가치를 L씨는 주당 12,000원, M씨는 주당 9,000원으로 추정했다. 각자의 안전마진은? (소수점 첫째 자리)",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "L씨",
+              "answer": "33.3%",
+              "grading": {
+                "kind": "number",
+                "expected": 33.3,
+                "unit": "%",
+                "precision": 1,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "M씨",
+              "answer": "11.1%",
+              "grading": {
+                "kind": "number",
+                "expected": 11.1,
+                "unit": "%",
+                "precision": 1,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "(12,000 − 8,000) ÷ 12,000, (9,000 − 8,000) ÷ 9,000. 같은 주가라도 추정하는 사람마다 안전마진이 다르다."
+        },
+        {
+          "id": "final-A17",
+          "order": 17,
+          "points": 5,
+          "lessons": [
+            "8-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 31,
+          "type": "multi",
+          "text": "N종목은 주가 10,000원·ATR 500원, O종목은 주가 200,000원·ATR 6,000원이다.\n(1) N종목 ATR의 주가 대비 비율 (2) O종목 ATR의 주가 대비 비율 (3) 하루 움직임이 상대적으로 더 큰 종목",
+          "stem": "N종목은 주가 10,000원·ATR 500원, O종목은 주가 200,000원·ATR 6,000원이다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "N종목 ATR의 주가 대비 비율",
+              "answer": "5%",
+              "grading": {
+                "kind": "number",
+                "expected": 5,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "O종목 ATR의 주가 대비 비율",
+              "answer": "3%",
+              "grading": {
+                "kind": "number",
+                "expected": 3,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "3",
+              "sourcePart": 3,
+              "label": "하루 움직임이 상대적으로 더 큰 종목",
+              "answer": "N종목",
+              "grading": {
+                "kind": "text",
+                "expected": "N종목",
+                "aliases": [
+                  "N"
+                ]
+              }
+            }
+          ],
+          "explanation": "원 단위 ATR은 O종목이 크지만, 비율로 보면 N종목이 더 크게 움직인다."
+        },
+        {
+          "id": "final-A18",
+          "order": 18,
+          "points": 5,
+          "lessons": [
+            "4-3",
+            "6-1"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 34,
+          "type": "multi",
+          "text": "[사례 A] 빈칸을 채우시오.\n(1) 20X3 → 20X5 매출 CAGR (2) 20X5년 영업이익률",
+          "stem": "[사례 A] 빈칸을 채우시오.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "20X3 → 20X5 매출 CAGR",
+              "answer": "20%",
+              "grading": {
+                "kind": "number",
+                "expected": 20,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "20X5년 영업이익률",
+              "answer": "5%",
+              "grading": {
+                "kind": "number",
+                "expected": 5,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "1,440 ÷ 1,000 = 1.44 = 1.2², 경과 2년. 72 ÷ 1,440",
+          "caseText": "사례 A — 누리배터리 (가상 회사)\n코스닥 상장, 2차전지 소재 제조사. 20X5년 사업보고서 공시일은 20X6년 3월 25일이다. 아래는 이 사업보고서에 실린 연결재무제표다(단위: 억 원).\n시장 자료 (20X6년 4월 1일): 주가 36,000원, 발행 주식 2,000만 주",
+          "images": [
+            {
+              "src": "/quiz-images/final/A1_재무상태표.png",
+              "title": "재무상태표",
+              "width": 1650,
+              "height": 1900
+            },
+            {
+              "src": "/quiz-images/final/A2_손익계산서.png",
+              "title": "손익계산서",
+              "width": 1650,
+              "height": 1398
+            },
+            {
+              "src": "/quiz-images/final/A3_현금흐름표.png",
+              "title": "현금흐름표",
+              "width": 1650,
+              "height": 1580
+            }
+          ]
+        },
+        {
+          "id": "final-A19",
+          "order": 19,
+          "points": 5,
+          "lessons": [
+            "4-2",
+            "4-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 35,
+          "type": "multi",
+          "text": "[사례 A] 빈칸을 채우시오.\n(1) 20X5년 FCF (2) 20X5년 말 부채비율",
+          "stem": "[사례 A] 빈칸을 채우시오.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "20X5년 FCF",
+              "answer": "−440억 원",
+              "grading": {
+                "kind": "number",
+                "expected": -440,
+                "unit": "억원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 100000000,
+                "expectedWon": -44000000000
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "20X5년 말 부채비율",
+              "answer": "150%",
+              "grading": {
+                "kind": "number",
+                "expected": 150,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "CAPEX는 유형자산의 취득 360 + 무형자산의 취득 40 = 400이다. 유형자산의 처분 110은 CAPEX가 아니다. FCF = (−40) − 400, 부채비율 = 1,785 ÷ 1,190",
+          "caseText": "사례 A — 누리배터리 (가상 회사)\n코스닥 상장, 2차전지 소재 제조사. 20X5년 사업보고서 공시일은 20X6년 3월 25일이다. 아래는 이 사업보고서에 실린 연결재무제표다(단위: 억 원).\n시장 자료 (20X6년 4월 1일): 주가 36,000원, 발행 주식 2,000만 주",
+          "images": [
+            {
+              "src": "/quiz-images/final/A1_재무상태표.png",
+              "title": "재무상태표",
+              "width": 1650,
+              "height": 1900
+            },
+            {
+              "src": "/quiz-images/final/A2_손익계산서.png",
+              "title": "손익계산서",
+              "width": 1650,
+              "height": 1398
+            },
+            {
+              "src": "/quiz-images/final/A3_현금흐름표.png",
+              "title": "현금흐름표",
+              "width": 1650,
+              "height": 1580
+            }
+          ]
+        },
+        {
+          "id": "final-A20",
+          "order": 20,
+          "points": 5,
+          "lessons": [
+            "2-4",
+            "4-6",
+            "5-1",
+            "6-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 36,
+          "type": "multi",
+          "text": "[사례 A] 20X6년 4월 1일 기준으로 빈칸을 채우시오.\n(1) PER (2) 순이익에서 공장 부지 매각 이익(기타수익 90억 원)만 빼고 계산한 PER (법인세 영향은 생각하지 않는다) (3) PSR",
+          "stem": "[사례 A] 20X6년 4월 1일 기준으로 빈칸을 채우시오.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "PER",
+              "answer": "60배",
+              "grading": {
+                "kind": "number",
+                "expected": 60,
+                "unit": "배",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "순이익에서 공장 부지 매각 이익(기타수익 90억 원)만 빼고 계산한 PER (법인세 영향은 생각하지 않는다)",
+              "answer": "240배",
+              "grading": {
+                "kind": "number",
+                "expected": 240,
+                "unit": "배",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "3",
+              "sourcePart": 3,
+              "label": "PSR",
+              "answer": "5배",
+              "grading": {
+                "kind": "number",
+                "expected": 5,
+                "unit": "배",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "시가총액 36,000 × 2,000만 = 7,200억. 7,200 ÷ 120, 7,200 ÷ 30, 7,200 ÷ 1,440",
+          "caseText": "사례 A — 누리배터리 (가상 회사)\n코스닥 상장, 2차전지 소재 제조사. 20X5년 사업보고서 공시일은 20X6년 3월 25일이다. 아래는 이 사업보고서에 실린 연결재무제표다(단위: 억 원).\n시장 자료 (20X6년 4월 1일): 주가 36,000원, 발행 주식 2,000만 주",
+          "images": [
+            {
+              "src": "/quiz-images/final/A1_재무상태표.png",
+              "title": "재무상태표",
+              "width": 1650,
+              "height": 1900
+            },
+            {
+              "src": "/quiz-images/final/A2_손익계산서.png",
+              "title": "손익계산서",
+              "width": 1650,
+              "height": 1398
+            },
+            {
+              "src": "/quiz-images/final/A3_현금흐름표.png",
+              "title": "현금흐름표",
+              "width": 1650,
+              "height": 1580
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "questions": [
+        {
+          "id": "final-B01",
+          "order": 1,
+          "points": 5,
+          "lessons": [
+            "3-5",
+            "9-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 3,
+          "type": "choice",
+          "text": "과거 시뮬레이션에서 20X6년 1월 2일의 매매 판단에 20X5년 12월 31일 기준 사업보고서의 숫자를 썼다. 이 사업보고서는 20X6년 3월에 공시됐다. 옳은 설명은?",
+          "choices": [
+            {
+              "id": "final-B01-1",
+              "text": "기준일이 판단일보다 앞서므로 문제없다"
+            },
+            {
+              "id": "final-B01-2",
+              "text": "생존 편향에 해당하며, 상장폐지 종목을 넣으면 해결된다"
+            },
+            {
+              "id": "final-B01-3",
+              "text": "미래 정보 사용에 해당하며, 공시일 이후부터 그 숫자를 써야 한다"
+            },
+            {
+              "id": "final-B01-4",
+              "text": "과최적화에 해당하며, 표본 외 검증으로 해결된다"
+            }
+          ],
+          "answer": "final-B01-3",
+          "explanation": "기준일이 아니라 공시일로 봐야 한다. 1월 2일에는 아무도 알 수 없던 숫자다."
+        },
+        {
+          "id": "final-B02",
+          "order": 2,
+          "points": 5,
+          "lessons": [
+            "4-3",
+            "4-6",
+            "5-1",
+            "5-6"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 4,
+          "type": "choice",
+          "text": "B사의 PER이 작년 12배에서 올해 6배로 낮아졌다. 주가와 영업이익은 그대로인데, 공장 부지를 팔아 생긴 이익 때문에 당기순이익이 두 배가 됐다. 옳은 해석은?",
+          "choices": [
+            {
+              "id": "final-B02-1",
+              "text": "본업 수익성이 두 배로 좋아져 PER이 낮아졌다"
+            },
+            {
+              "id": "final-B02-2",
+              "text": "일회성 이익이 순이익을 부풀려 PER이 싸 보이는 것이고, 내년에 이 이익이 없으면 PER은 다시 높아진다"
+            },
+            {
+              "id": "final-B02-3",
+              "text": "PER이 6배이므로 가치 함정이 아니다"
+            },
+            {
+              "id": "final-B02-4",
+              "text": "영업이익이 그대로이므로 PER은 원래 바뀔 수 없다"
+            }
+          ],
+          "answer": "final-B02-2",
+          "explanation": "영업이익이 그대로인데 순이익만 늘었다면 영업외 손익을 의심한다."
+        },
+        {
+          "id": "final-B03",
+          "order": 3,
+          "points": 5,
+          "lessons": [
+            "5-2",
+            "5-3",
+            "5-6"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 6,
+          "type": "choice",
+          "text": "D사와 E사는 PER이 10배로 같다. D사의 ROE는 20%, E사의 ROE는 5%다. 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-B03-1",
+              "text": "D사 PBR 2배, E사 PBR 0.5배로, PBR 차이는 수익성(ROE) 차이를 반영한다"
+            },
+            {
+              "id": "final-B03-2",
+              "text": "두 회사의 PBR은 모두 1배다"
+            },
+            {
+              "id": "final-B03-3",
+              "text": "E사가 PBR이 낮으므로 E사가 더 매력적이라고 결론 내릴 수 있다"
+            },
+            {
+              "id": "final-B03-4",
+              "text": "D사 PBR 0.5배, E사 PBR 2배다"
+            }
+          ],
+          "answer": "final-B03-1",
+          "explanation": "PBR = PER × ROE → 10 × 0.2 = 2, 10 × 0.05 = 0.5. PBR이 낮은 이유가 낮은 수익성일 수 있다."
+        },
+        {
+          "id": "final-B04",
+          "order": 4,
+          "points": 5,
+          "lessons": [
+            "6-5",
+            "10-1",
+            "10-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 7,
+          "type": "choice",
+          "text": "기준금리 인상 뉴스가 나왔다. 다음 중 영향의 방향이 나머지 셋과 <u>다를</u> 수 있는 것은?",
+          "choices": [
+            {
+              "id": "final-B04-1",
+              "text": "부채가 많은 건설사"
+            },
+            {
+              "id": "final-B04-2",
+              "text": "먼 미래 이익의 비중이 큰 성장주"
+            },
+            {
+              "id": "final-B04-3",
+              "text": "은행"
+            },
+            {
+              "id": "final-B04-4",
+              "text": "이익이 먼 미래에 몰려 있는 적자 바이오 기업"
+            }
+          ],
+          "answer": "final-B04-3",
+          "explanation": "은행은 금리 상승기에 이익이 늘 수 있다. 나머지는 이자 부담이나 현재 가치 할인으로 불리하다."
+        },
+        {
+          "id": "final-B05",
+          "order": 5,
+          "points": 5,
+          "lessons": [
+            "7-9",
+            "8-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 10,
+          "type": "choice",
+          "text": "어느 종목의 볼린저 밴드 폭이 최근 크게 넓어졌다. 옳은 해석은?",
+          "choices": [
+            {
+              "id": "final-B05-1",
+              "text": "최근 가격의 출렁임(표준편차)이 커졌다는 뜻이다"
+            },
+            {
+              "id": "final-B05-2",
+              "text": "앞으로 주가가 오른다는 신호다"
+            },
+            {
+              "id": "final-B05-3",
+              "text": "거래량이 줄었다는 뜻이다"
+            },
+            {
+              "id": "final-B05-4",
+              "text": "이동평균선이 사라졌다는 뜻이다"
+            }
+          ],
+          "answer": "final-B05-1",
+          "explanation": "볼린저 밴드는 가격의 표준편차로 폭을 정한다. 보조지표는 과거 가격을 다시 계산한 것이다."
+        },
+        {
+          "id": "final-B06",
+          "order": 6,
+          "points": 5,
+          "lessons": [
+            "8-4",
+            "9-2"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 11,
+          "type": "choice",
+          "text": "10,000원에 산 주식에 손절 가격을 9,000원(−10%)으로 정해 두었다. 밤사이 악재가 나와 다음 날 8,000원으로 시작해 그 근처에서 팔렸다. 옳은 설명은?",
+          "choices": [
+            {
+              "id": "final-B06-1",
+              "text": "손절을 정해 두었으므로 손실은 −10%로 끝난다"
+            },
+            {
+              "id": "final-B06-2",
+              "text": "가격이 크게 벌어지는 갭 때문에 정한 가격보다 낮게 팔려 손실이 약 −20%가 됐다"
+            },
+            {
+              "id": "final-B06-3",
+              "text": "손절 주문은 갭이 생기면 자동으로 취소된다"
+            },
+            {
+              "id": "final-B06-4",
+              "text": "ATR에는 갭이 포함되지 않으므로 이 일은 변동성과 관계없다"
+            }
+          ],
+          "answer": "final-B06-2",
+          "explanation": "(8,000 − 10,000) ÷ 10,000 = −20%. 손절은 정한 가격을 보장하지 않는다."
+        },
+        {
+          "id": "final-B07",
+          "order": 7,
+          "points": 5,
+          "lessons": [
+            "1-1",
+            "3-6",
+            "11-7"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 13,
+          "type": "choice",
+          "text": "4주 전 기록해 둔 기준으로 산 종목이 지금 올라 있다. 가장 알맞은 회고 방식은?",
+          "choices": [
+            {
+              "id": "final-B07-1",
+              "text": "올랐으므로 판단이 맞았다고 기록한다"
+            },
+            {
+              "id": "final-B07-2",
+              "text": "처음부터 오를 게 뻔했다고 기록한다"
+            },
+            {
+              "id": "final-B07-3",
+              "text": "기록해 둔 기준을 그 사이 나온 공시·뉴스와 비교해, 판단 과정이 맞았는지 점검한다"
+            },
+            {
+              "id": "final-B07-4",
+              "text": "오른 종목이므로 비중을 더 늘린다"
+            }
+          ],
+          "answer": "final-B07-3",
+          "explanation": "①은 결과로만 판단하는 것, ②는 사후 확증 편향이다."
+        },
+        {
+          "id": "final-B08",
+          "order": 8,
+          "points": 5,
+          "lessons": [
+            "2-2"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 17,
+          "type": "choice",
+          "text": "한국거래소 정규장이 끝난 뒤 17:00에 어느 종목의 실적 공시가 나왔다. 옳은 것은? (거래 시간은 2026년 11월 기준 실제 시간)",
+          "choices": [
+            {
+              "id": "final-B08-1",
+              "text": "정규장이 끝났으므로 다음 날 09:00까지는 어디서도 거래할 수 없다"
+            },
+            {
+              "id": "final-B08-2",
+              "text": "다음 날 08:30 시간외종가에서 공시를 반영한 새 가격으로 거래한다"
+            },
+            {
+              "id": "final-B08-3",
+              "text": "한국거래소 프리마켓(08:00)에서 대응하면 된다"
+            },
+            {
+              "id": "final-B08-4",
+              "text": "한국거래소나 넥스트레이드의 애프터마켓에서 그날 거래할 수 있지만, 모든 종목이 거래되는 것은 아니다"
+            }
+          ],
+          "answer": "final-B08-4",
+          "explanation": "한국거래소 애프터마켓 16:00–20:00(ETF·ETN 제외), 넥스트레이드 15:40–20:00(일부 종목). 시간외종가는 정해진 가격으로만 거래하고, 한국거래소에는 프리마켓이 없다."
+        },
+        {
+          "id": "final-B09",
+          "order": 9,
+          "points": 5,
+          "lessons": [
+            "4-2",
+            "4-4",
+            "4-5",
+            "4-6"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 18,
+          "type": "choice",
+          "text": "J사는 3년째 FCF가 마이너스이고, 그 사이 매출은 늘지 않았으며, 모자란 현금을 차입으로 메워 부채비율이 계속 올랐다. 가장 알맞은 판단은?",
+          "choices": [
+            {
+              "id": "final-B09-1",
+              "text": "CAPEX가 크면 미래를 위한 투자이므로 문제없다"
+            },
+            {
+              "id": "final-B09-2",
+              "text": "FCF가 마이너스인 회사는 모두 나쁜 회사다"
+            },
+            {
+              "id": "final-B09-3",
+              "text": "투자가 매출 증가로 이어지지 않은 채 빚이 늘고 있어 주의할 신호다"
+            },
+            {
+              "id": "final-B09-4",
+              "text": "부채비율은 업종과 상관없이 낮을수록 좋다"
+            }
+          ],
+          "answer": "final-B09-3",
+          "explanation": "FCF가 마이너스라는 것만으로 나쁜 회사는 아니지만, 몇 년째 반복되는지·매출이 늘었는지·빚으로 메우는지를 확인해야 한다."
+        },
+        {
+          "id": "final-B10",
+          "order": 10,
+          "points": 5,
+          "lessons": [
+            "5-6",
+            "9-6",
+            "11-1"
+          ],
+          "explanationOrigin": "assistant_supplement",
+          "sourceNumber": 20,
+          "type": "choice",
+          "text": "지표상 PBR이 가장 낮은 종목 하나를 산 것과, 가치 팩터(낮은 PBR 종목 묶음)를 활용한 것의 차이로 옳은 것은?",
+          "choices": [
+            {
+              "id": "final-B10-1",
+              "text": "둘은 같은 방식이다"
+            },
+            {
+              "id": "final-B10-2",
+              "text": "한 종목은 가치 함정일 수 있지만, 팩터는 여러 종목 묶음의 성과로 검증한다. 다만 팩터도 오랜 기간 성과가 나쁜 구간이 있다"
+            },
+            {
+              "id": "final-B10-3",
+              "text": "가치 팩터는 모든 기간에 좋은 성과를 낸다"
+            },
+            {
+              "id": "final-B10-4",
+              "text": "PBR이 낮은 종목은 가치 함정일 수 없다"
+            }
+          ],
+          "answer": "final-B10-2",
+          "explanation": "낮은 PBR 종목 하나는 가치 함정일 수 있다. 가치 팩터는 여러 종목 묶음의 성과로 검증하며, 팩터도 장기간 부진할 수 있다."
+        },
+        {
+          "id": "final-B11",
+          "order": 11,
+          "points": 5,
+          "lessons": [
+            "5-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 32,
+          "type": "choice",
+          "text": "주당 배당금 1,600원, 주당순이익(EPS) 3,200원인 종목의 주가가 40,000원에서 32,000원으로 떨어졌다. 배당은 그대로다. 하락 전 배당수익률 / 하락 후 배당수익률 / 배당성향을 바르게 짝지은 것은?",
+          "choices": [
+            {
+              "id": "final-B11-1",
+              "text": "4% / 5% / 50%"
+            },
+            {
+              "id": "final-B11-2",
+              "text": "4% / 3.2% / 50%"
+            },
+            {
+              "id": "final-B11-3",
+              "text": "5% / 4% / 200%"
+            },
+            {
+              "id": "final-B11-4",
+              "text": "4% / 5% / 200%"
+            }
+          ],
+          "answer": "final-B11-1",
+          "explanation": "1,600 ÷ 40,000 = 4%, 1,600 ÷ 32,000 = 5%, 1,600 ÷ 3,200 = 50%. 배당수익률이 오른 이유는 배당이 늘어서가 아니라 주가가 떨어져서다."
+        },
+        {
+          "id": "final-B12",
+          "order": 12,
+          "points": 5,
+          "lessons": [
+            "11-1",
+            "11-3",
+            "11-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 23,
+          "type": "choice",
+          "text": "[사례 B] Q씨의 바구니를 점검한 설명 중 옳지 <u>않은</u> 것은?",
+          "choices": [
+            {
+              "id": "final-B12-1",
+              "text": "주식 600만 원 중 500만 원이 경기 민감 업종이라, 업종은 달라도 같은 국면에 함께 약한 국면 쏠림이 있다"
+            },
+            {
+              "id": "final-B12-2",
+              "text": "한빛반도체 −30%, 누리배터리 −40%, 대한통신 0%, 국채 ETF +5%, 현금 0%가 되면, 채권·현금을 함께 담은 덕분에 바구니 전체의 손실 비율이 주식만 담았을 때보다 작다"
+            },
+            {
+              "id": "final-B12-3",
+              "text": "물가가 예상보다 크게 오르는 국면이라면 주식과 채권이 함께 약해질 수 있다"
+            },
+            {
+              "id": "final-B12-4",
+              "text": "다섯 가지 자산에 나눠 담았으므로 시장 위험까지 모두 사라졌다"
+            }
+          ],
+          "answer": "final-B12-4",
+          "explanation": "시장 위험은 종목을 나눠도 남는다. ②는 바구니 전체 −16%, 주식만 담았다면 −170 ÷ 600 ≈ −28.3%로 맞는 설명이다.",
+          "caseText": "사례 B — Q씨의 바구니 (가상)\n총 1,000만 원. 목표 비중은 주식 60% / 채권 20% / 현금 20%다.",
+          "image": "/quiz-images/final/B_바구니.png"
+        },
+        {
+          "id": "final-B13",
+          "order": 13,
+          "points": 5,
+          "lessons": [
+            "2-4",
+            "5-1"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 24,
+          "type": "multi",
+          "text": "주가 25,000원, 발행 주식 4,000만 주, 당기순이익 500억 원인 회사가 있다.\n(1) 시가총액 (2) PER",
+          "stem": "주가 25,000원, 발행 주식 4,000만 주, 당기순이익 500억 원인 회사가 있다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "시가총액",
+              "answer": "1조 원",
+              "grading": {
+                "kind": "number",
+                "expected": 1,
+                "unit": "조원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 1000000000000,
+                "expectedWon": 1000000000000
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "PER",
+              "answer": "20배",
+              "grading": {
+                "kind": "number",
+                "expected": 20,
+                "unit": "배",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "25,000 × 4,000만, 1조 ÷ 500억"
+        },
+        {
+          "id": "final-B14",
+          "order": 14,
+          "points": 5,
+          "lessons": [
+            "6-1"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 26,
+          "type": "multi",
+          "text": "매출이 20X2년 1,000억 원에서 20X5년 1,331억 원이 됐다.\n(1) 경과 햇수 (2) CAGR",
+          "stem": "매출이 20X2년 1,000억 원에서 20X5년 1,331억 원이 됐다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "경과 햇수",
+              "answer": "3년",
+              "grading": {
+                "kind": "number",
+                "expected": 3,
+                "unit": "년",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "CAGR",
+              "answer": "10%",
+              "grading": {
+                "kind": "number",
+                "expected": 10,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "1,000 → 1,100 → 1,210 → 1,331"
+        },
+        {
+          "id": "final-B15",
+          "order": 15,
+          "points": 5,
+          "lessons": [
+            "2-7",
+            "9-3",
+            "9-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 29,
+          "type": "multi",
+          "text": "어떤 규칙의 백테스트 결과가 승률 50%, 평균 이익 +4%, 평균 손실 −3%다.\n(1) 손익비(소수점 둘째 자리) (2) 비용을 빼기 전 거래 1회당 기댓값 (3) 거래 1회당 비용 0.5%를 뺀 기댓값",
+          "stem": "어떤 규칙의 백테스트 결과가 승률 50%, 평균 이익 +4%, 평균 손실 −3%다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "손익비(소수점 둘째 자리)",
+              "answer": "1.33",
+              "grading": {
+                "kind": "number",
+                "expected": 1.33,
+                "unit": "",
+                "precision": 2,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "비용을 빼기 전 거래 1회당 기댓값",
+              "answer": "+0.5%",
+              "grading": {
+                "kind": "number",
+                "expected": 0.5,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "3",
+              "sourcePart": 3,
+              "label": "거래 1회당 비용 0.5%를 뺀 기댓값",
+              "answer": "0%",
+              "grading": {
+                "kind": "number",
+                "expected": 0,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "0.5 × 4 − 0.5 × 3 = 0.5. 자주 거래하는 규칙일수록 비용이 기댓값을 지운다."
+        },
+        {
+          "id": "final-B16",
+          "order": 16,
+          "points": 5,
+          "lessons": [
+            "4-5",
+            "5-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 33,
+          "type": "multi",
+          "text": "P사의 영업활동 현금흐름은 1,200억 원, 유형자산의 취득 (700억 원), 무형자산의 취득 (100억 원)이고, 올해 배당금 총액은 300억 원이다.\n(1) FCF (2) 배당을 주고 남는 FCF",
+          "stem": "P사의 영업활동 현금흐름은 1,200억 원, 유형자산의 취득 (700억 원), 무형자산의 취득 (100억 원)이고, 올해 배당금 총액은 300억 원이다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "FCF",
+              "answer": "400억 원",
+              "grading": {
+                "kind": "number",
+                "expected": 400,
+                "unit": "억원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 100000000,
+                "expectedWon": 40000000000
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "배당을 주고 남는 FCF",
+              "answer": "100억 원",
+              "grading": {
+                "kind": "number",
+                "expected": 100,
+                "unit": "억원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 100000000,
+                "expectedWon": 10000000000
+              }
+            }
+          ],
+          "explanation": "CAPEX 800억, FCF = 1,200 − 800"
+        },
+        {
+          "id": "final-B17",
+          "order": 17,
+          "points": 5,
+          "lessons": [
+            "10-5",
+            "11-3"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 37,
+          "type": "multi",
+          "text": "[사례 B] 빈칸을 채우시오.\n(1) 바구니에서 주식의 비중 (2) 바구니에서 경기 민감 업종(반도체·2차전지 소재) 종목의 비중",
+          "stem": "[사례 B] 빈칸을 채우시오.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "바구니에서 주식의 비중",
+              "answer": "60%",
+              "grading": {
+                "kind": "number",
+                "expected": 60,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "바구니에서 경기 민감 업종(반도체·2차전지 소재) 종목의 비중",
+              "answer": "50%",
+              "grading": {
+                "kind": "number",
+                "expected": 50,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "(300 + 200 + 100) ÷ 1,000, (300 + 200) ÷ 1,000",
+          "caseText": "사례 B — Q씨의 바구니 (가상)\n총 1,000만 원. 목표 비중은 주식 60% / 채권 20% / 현금 20%다.",
+          "image": "/quiz-images/final/B_바구니.png"
+        },
+        {
+          "id": "final-B18",
+          "order": 18,
+          "points": 5,
+          "lessons": [
+            "2-6",
+            "11-4"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 38,
+          "type": "multi",
+          "text": "[사례 B] 경기 둔화 국면에서 한빛반도체 −30%, 누리배터리 −40%, 대한통신 0%, 국채 ETF +5%, 현금 0%가 됐다.\n(1) 바구니 전체 수익률 (2) 원금을 회복하는 데 필요한 수익률(소수점 첫째 자리)",
+          "stem": "[사례 B] 경기 둔화 국면에서 한빛반도체 −30%, 누리배터리 −40%, 대한통신 0%, 국채 ETF +5%, 현금 0%가 됐다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "바구니 전체 수익률",
+              "answer": "−16%",
+              "grading": {
+                "kind": "number",
+                "expected": -16,
+                "unit": "%",
+                "precision": null,
+                "allowBareNumber": true
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "원금을 회복하는 데 필요한 수익률(소수점 첫째 자리)",
+              "answer": "19.0%",
+              "grading": {
+                "kind": "number",
+                "expected": 19,
+                "unit": "%",
+                "precision": 1,
+                "allowBareNumber": true
+              }
+            }
+          ],
+          "explanation": "−90 − 80 + 0 + 10 + 0 = −160만 원, 0.16 ÷ 0.84 ≈ 0.190",
+          "caseText": "사례 B — Q씨의 바구니 (가상)\n총 1,000만 원. 목표 비중은 주식 60% / 채권 20% / 현금 20%다.",
+          "image": "/quiz-images/final/B_바구니.png"
+        },
+        {
+          "id": "final-B19",
+          "order": 19,
+          "points": 5,
+          "lessons": [
+            "11-6"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 39,
+          "type": "multi",
+          "text": "[사례 B] 한빛반도체 −30%, 누리배터리 −40%, 대한통신 0%, 국채 ETF +5%, 현금 0%가 된 뒤, 목표 비중(주식 60 / 채권 20 / 현금 20)으로 되돌리려 한다.\n(1) 지금 주식 금액의 합계 (2) 채권·현금에서 주식으로 옮겨야 할 금액",
+          "stem": "[사례 B] 한빛반도체 −30%, 누리배터리 −40%, 대한통신 0%, 국채 ETF +5%, 현금 0%가 된 뒤, 목표 비중(주식 60 / 채권 20 / 현금 20)으로 되돌리려 한다.",
+          "fields": [
+            {
+              "id": "1",
+              "sourcePart": 1,
+              "label": "지금 주식 금액의 합계",
+              "answer": "430만 원",
+              "grading": {
+                "kind": "number",
+                "expected": 430,
+                "unit": "만원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 10000,
+                "expectedWon": 4300000
+              }
+            },
+            {
+              "id": "2",
+              "sourcePart": 2,
+              "label": "채권·현금에서 주식으로 옮겨야 할 금액",
+              "answer": "74만 원",
+              "grading": {
+                "kind": "number",
+                "expected": 74,
+                "unit": "만원",
+                "precision": null,
+                "allowBareNumber": true,
+                "scaleToWon": 10000,
+                "expectedWon": 740000
+              }
+            }
+          ],
+          "explanation": "한빛 210 + 누리 120 + 대한통신 100 = 430. 국채 ETF 210과 현금 200을 더한 전체 840만 원의 60%는 504만 원이다.",
+          "caseText": "사례 B — Q씨의 바구니 (가상)\n총 1,000만 원. 목표 비중은 주식 60% / 채권 20% / 현금 20%다.",
+          "image": "/quiz-images/final/B_바구니.png"
+        },
+        {
+          "id": "final-B20",
+          "order": 20,
+          "points": 5,
+          "lessons": [
+            "1-5"
+          ],
+          "explanationOrigin": "source",
+          "sourceNumber": 40,
+          "type": "short",
+          "text": "[사례 B] 누리배터리를 담을 때 남긴 메모에 드러난 함정 두 가지의 이름을 쓰시오.",
+          "answer": "소문 매매, FOMO",
+          "grading": {
+            "kind": "unorderedSet",
+            "expected": [
+              "소문 매매",
+              "FOMO"
+            ],
+            "separators": [
+              ",",
+              "/",
+              "·",
+              "및",
+              "와",
+              "과"
+            ],
+            "aliasesPerItem": {}
+          },
+          "explanation": "누가 썼는지 모르는 글을 근거로 산 것은 소문 매매, 이미 오른 뒤 놓칠까 봐 산 것은 FOMO다.",
+          "caseText": "사례 B — Q씨의 바구니 (가상)\n총 1,000만 원. 목표 비중은 주식 60% / 채권 20% / 현금 20%다.",
+          "image": "/quiz-images/final/B_바구니.png"
+        }
+      ]
+    }
+  ]
+}

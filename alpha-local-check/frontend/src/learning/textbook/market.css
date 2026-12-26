@@ -1,0 +1,128 @@
+.marketBook { --cream:#f8f6f2; --bid:#b84c4c; --ask:#345fa8; --paleBlue:#cddff7 }
+[data-theme=dark] .marketBook { --cream:#36312b; --bid:#ffaaaa; --ask:#a8ceff; --paleBlue:#506b91 }
+.marketBook .marketFigure { margin:24px auto; text-align:center; font-size:14px; color:var(--secondary-text) }
+.marketBook .marketFigure img { width:100% }
+.marketBook .diagramScroll { display:block; overflow-x:auto }
+.marketBook .diagramScroll[data-large=true] svg { width:1140px; max-width:none }
+.marketBook .diagram button,.marketBook td button { background:none; color:var(--brand); border:none; text-decoration:underline; text-underline-offset:4px }
+.marketBook :is(.wash,.ownership,.firstWash>:first-child) { background:var(--wash); border-radius:8px }
+.marketBook .wash { padding:18px }
+.marketBook .firstWash>:nth-child(2) { background:var(--quiet) }
+.marketBook .pairs .ivory,.marketBook .concepts .ivory { background:var(--cream) }
+.marketBook :is(strong,button,a)>svg { flex:none; color:var(--brand) }
+.marketBook .pairs strong { min-height:44px }
+.marketBook .pairs .balance b { font-size:18px }
+.marketBook .shareCells { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:16px 0 }
+.marketBook .shareCells b { padding:14px 0; text-align:center; border-radius:6px; background:var(--paper) }
+.marketBook .balance { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--rule); padding:10px 0 }
+.marketBook .balance :last-child { text-align:right }
+.marketBook .balance b,.marketBook .marketTotal b,.marketBook .results b { display:block; font-size:26px; color:var(--brand) }
+.marketBook .marketTotal { text-align:center; padding-top:16px; margin-top:20px; border-top:1px solid var(--rule) }
+.marketBook .slider { margin-bottom:16px }
+.marketBook .slider b { flex:none }
+.marketBook table { width:100%; border-collapse:collapse }
+.marketBook .quotes :is(td,th) { text-align:center; padding:8px; border-bottom:1px solid var(--rule) }
+.marketBook .quotes { margin:12px 0 18px; table-layout:fixed }
+.marketBook .quotes b { display:inline-block; margin-right:8px }
+.marketBook .quotes :is(th,td):first-child { color:var(--ask); background:color-mix(in srgb,var(--ask) 8%,var(--paper)) }
+.marketBook .quotes :is(th,td):last-child { color:var(--bid); background:color-mix(in srgb,var(--bid) 8%,var(--paper)) }
+.marketBook .segments { display:flex; gap:8px; margin:8px 0 14px }
+.marketBook .segments button { flex:1; padding:9px; border:0; background:var(--wash); color:var(--brand); border-radius:7px; font-weight:600 }
+.marketBook .segments [aria-pressed=true],.marketBook .shareCells [data-owned=true] { color:white; background:#67408b }
+.marketBook .exercise>.primary { display:flex; margin:16px 0 12px auto }
+.marketBook .feedback strong { display:flex; align-items:center; gap:8px }
+.marketBook .returnBar { height:18px; border-radius:4px; margin:4px 0 14px; background:var(--brand) }
+.marketBook :nth-child(2)>.returnBar { background:var(--ask) }
+.marketBook :nth-child(3)>.returnBar { background:#b9a3d1 }
+.marketBook .recovery .stack { background:var(--paleBlue) }
+.marketBook .recovery .slider { border-top:1px solid var(--rule); padding-top:14px }
+.marketBook .official { margin:24px 0; border:1px solid var(--rule); border-radius:8px }
+.marketBook .official a,.marketBook .chapters button[aria-expanded] { display:flex; align-items:center; gap:12px; padding:14px 16px; width:100%; box-sizing:border-box; text-align:left; background:none; border:none; color:var(--text) }
+.marketBook .official a+a,.marketBook .chapters button[aria-expanded] { border-top:1px solid var(--rule) }
+.marketBook .official a { color:var(--brand) }
+.marketBook .chapters button[aria-expanded=true] { background:var(--wash); color:var(--brand) }
+.marketBook .chapters button svg:last-child { margin-left:auto }
+.marketBook .chapters .wash { margin-bottom:14px }
+.marketBook .chapters>strong { background:var(--quiet); padding:14px; margin:0 }
+.marketBook .readingOrder>div { display:flex; gap:16px; align-items:center; position:relative; margin-bottom:24px }
+.marketBook .readingOrder b,.marketBook .dartPractice li b { display:grid; place-items:center; background:var(--wash); color:var(--brand); width:42px; height:42px; border-radius:8px }
+.marketBook .readingOrder svg { position:absolute; bottom:-20px; left:12px; color:var(--secondary-text) }
+.marketBook .dartPractice ol { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0; font-size:14px; text-align:center }
+.marketBook .dartPractice li { list-style:none; margin:0 }
+.marketBook .dartPractice li b { margin:0 auto 6px; border-radius:50%; background:var(--rule); color:var(--text); width:28px; height:28px }
+.marketBook .dartPractice li:is([aria-current],[data-past=true]) b { background:#67408b; color:#fff }
+.marketBook .dartNav { display:flex; gap:8px; margin:0 16px }
+.marketBook .dartNav .secondary { margin:0 }
+.marketBook .dateAxis { position:relative; height:8px; margin:44px 10px 32px; background:var(--rule) }
+.marketBook .dateAxis span { position:absolute; right:0; height:8px; background:#b9a3d1; line-height:0; font-size:0 }
+.marketBook .dateAxis span::before { content:'3/20'; font-size:14px; position:absolute; top:-20px; left:-15px }
+.marketBook .dateAxis span::after { content:''; position:absolute; top:-10px; bottom:-10px; left:0; border-left:2px dashed var(--brand) }
+.marketBook .dateAxis i { position:absolute; transform:translate(-50%,-5px); width:18px; height:18px; background:var(--brand); border-radius:50% }
+.marketBook .reportStatus { border-top:1px solid var(--rule); padding-top:16px }
+.marketBook .reportStatus .feedback { margin:0 }
+.marketBook .classification fieldset { margin:20px 0 }
+@media(max-width:650px){
+ .marketBook .balance { flex-wrap:wrap; gap:6px }
+ .marketBook .balance b,.marketBook .marketTotal b,.marketBook .results b { font-size:22px }
+ .marketBook .quotes b { display:block; margin:0 }
+ .marketBook .dartPractice { padding:12px }
+ .marketBook .dartNav { margin:0 }
+ .marketBook .dartPractice ol { font-size:13px }
+ .marketBook .dartNav .secondary { padding:8px 12px }
+ .readerBody .marketBook .lcTable table { table-layout:fixed; width:100% }
+ .readerBody .marketBook .lcTable :is(th,td) { padding:6px; font-size:13px }
+}
+.marketBook .recovery .key span+span::before { background:var(--paleBlue) }
+.marketBook .recovery .slider b { color:var(--ask) }
+.marketBook .recovery .results div:last-child b { color:var(--bid) }
+.marketBook .recovery svg { display:block; max-width:620px; margin:16px auto }
+.marketBook .tradeStatement :is(td,th) { padding:9px; text-align:left; border-bottom:1px solid var(--rule) }
+.marketBook .tradeStatement td { text-align:right; font-variant-numeric:tabular-nums }
+.marketBook .tradeStatement tr:nth-child(6) { background:var(--wash); color:var(--brand); font-weight:700 }
+.marketBook .holdings{margin:18px 0;padding:16px;border-radius:8px;background:var(--wash)}
+.holdings>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;text-align:center}
+.holdings b{display:block;color:var(--brand);font-size:20px}
+.chapterGuide>div{display:grid;grid-template-columns:42px minmax(0,1fr);border-bottom:1px solid var(--rule);--strip:var(--quiet);--side:var(--rule)}
+.chapterGuide>div[data-first=true]{--strip:var(--wash);--side:color-mix(in srgb,var(--brand) 14%,var(--paper))}
+.chapterGuide>div>b{background:var(--side);display:grid;place-items:center}
+.chapterGuide>div strong{display:block;background:var(--strip);padding:8px 14px}
+.chapterGuide [data-first=true] :is(strong,b:first-child){color:var(--brand)}
+.chapterGuide>div>div>div{padding:10px 14px 16px;overflow-wrap:anywhere}
+.chapterGuide small i{display:inline-block;background:#b9a3d1;width:12px;height:12px;margin-right:8px}
+.chapterGuide small{margin-bottom:10px}
+.filings{--nav:#e7ecf2;--toc:#f4f6f9;--line:#cbd5e1;--active:#dce8f3;--sub:#c8dcef;--link:#315e8a;font-size:15px;margin:20px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+[data-theme=dark] .filings{--nav:#283749;--toc:#202934;--line:#51677b;--active:#364f69;--sub:#406287;--link:#acd7ff}
+.filingHead,.filings form{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:14px;flex-wrap:wrap}
+.filingHead,.filings form button{color:white;background:#344c64}
+.filingHead span{font-size:13px}
+.filingMenu,.filings th{background:var(--nav);font-weight:600;padding:10px 14px}
+.filings button{font:inherit;text-align:left;border:0;background:none;color:inherit;padding:0}
+.filings form input{min-width:0;flex:1;color:var(--text);background:var(--paper);border:1px solid var(--line);padding:9px;font-size:16px}
+.filings form button{padding:8px 16px;background:#344c64;color:white}
+.filingList{overflow:auto}
+.filingList table{width:100%;border-collapse:collapse}
+.filingList :is(th,td){padding:9px;text-align:center;border-block:1px solid var(--line)}
+.filingList td:nth-child(3){text-align:left}
+.filingList button{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.filings .loss:not(:empty){padding:12px}
+.reportViewer{display:grid;grid-template-columns:40% 1fr}
+.reportTree{background:var(--toc);border-right:1px solid var(--line)}
+.reportTree .filingMenu{background:color-mix(in srgb,var(--nav) 70%,var(--line))}
+.reportTree button{width:100%;padding:8px 12px;line-height:1.5}
+.reportTree [aria-expanded]:after{content:'▸';margin-left:6px}
+.reportTree [aria-expanded=true]:after{content:'▾'}
+.reportTree [aria-pressed=true]{background:var(--active);font-weight:700}
+.subTree button{padding-left:30px}
+.subTree [aria-pressed=true]{background:var(--sub)}
+.reportPage{padding:18px}
+.reportPage strong{display:block}
+.statementRow{padding:8px 0;border-bottom:1px solid var(--line)}
+.reportPage .wash{margin-top:14px;padding:12px}
+.filings :is(button,input):focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+@media(max-width:700px){
+ .reportViewer{grid-template-columns:1fr}
+ .filingList :is(th,td){font-size:13px;padding:6px 3px}
+ .filingList td:last-child{white-space:nowrap}
+ .filingList th:first-child{min-width:2.6em}
+ .filingList th:nth-child(2){min-width:4.6em}
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Alpha morning boot tasks (DDNS, backup)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/bin/bash /home/ubuntu/backend/deploy/on_boot.sh
+
+[Install]
+WantedBy=multi-user.target

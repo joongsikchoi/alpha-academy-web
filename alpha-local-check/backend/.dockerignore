@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.pyc
+.env
+local.db
+*.db
+logs
+data_init
+tests
+.pytest_cache
+
+# DB 백업(회원 정보 포함)·개인 설정은 이미지에 넣지 않는다
+*.db.*
+*.db-*
+*.bak*
+.env.*
+!.env.example

@@ -1,0 +1,53 @@
+.readerBody h2.topicStart {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.readerBody .plainFigure {
+  display: block;
+  height: auto;
+  margin: 16px auto;
+}
+.readerBody .equation {
+  display: block;
+  text-align: center;
+  color: #343b50;
+  font-size: 1.22em;
+  font-weight: 600;
+  margin: 24px 0;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+[data-theme='dark'] .readerBody .equation {
+  color: var(--text);
+}
+.readerBody .equation :is(.mathLine, .term) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.readerBody .equation b {
+  color: var(--brand);
+  font-weight: 600;
+}
+.readerBody .ratio {
+  display: inline-grid;
+  vertical-align: middle;
+  max-width: 100%;
+}
+.readerBody .ratio > span {
+  padding: 0.12em 0.35em;
+}
+.readerBody .ratio > span + span {
+  border-top: 1.5px solid currentColor;
+}
+.readerBody .equation small {
+  display: block;
+  font-size: 14px;
+  color: var(--secondary-text);
+  font-weight: 400;
+  margin-top: 10px;
+}

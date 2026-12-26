@@ -1,0 +1,23 @@
+.chartBook .eduMoat { max-width:560px }
+.chartBook .eduMoat img { width:100%; height:auto; object-fit:contain }
+.chartBook .finOptions { margin:16px 0 }
+.chartBook .eduKey { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; font-size:14px; margin:12px 0 }
+.chartBook .eduKey i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px }
+.chartBook .eduPlot svg,.chartBook .eduCandle { display:block; fill:var(--text); font-size:14px; margin:auto }
+.chartBook .eduCandle { max-width:320px; width:100%; font-size:16px }
+.chartBook .eduDonut { text-align:center; align-self:center }
+.chartBook .eduDonut svg { display:block; width:min(160px,100%); margin:10px auto; fill:var(--text); font-size:15px; font-weight:700 }
+.chartBook .eduDonut circle { fill:none; stroke-width:12px }
+.chartBook .eduBands { position:relative }
+.chartBook .eduBands i { position:absolute; inset:0 auto 0 0; width:3px; background:var(--brand); transform:translateX(-50%) }
+.chartBook .eduBands .finTrack [data-color] { background:#B9A3D1 }
+.chartBook .eduBands b,.chartBook .eduBands .finBars>div>div:first-child { position:relative; z-index:1; background:var(--surface,white) }
+.chartBook .finTool::before { content:"교육용 가상 예시"; display:block; color:var(--secondary-text); font-size:14px; margin-bottom:6px }
+@media(min-width:900px){.chartBook .finGrid.growthMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chartBook .fiveComparison { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:20px; text-align:center }
+.chartBook .fiveComparison .eduPlot { min-width:292px }
+.chartBook .fiveComparison>div { overflow:auto; min-width:0 }
+.chartBook .dayComparison { display:block; width:100%; max-width:600px; margin:auto; fill:var(--text); font-size:18px }
+.chartBook [data-activity="company-growth-comparison"] .finTrack [data-color=gold] { background:#D6AE70 }
+.chartBook [data-activity="valuation-expectations"] .finTrack [data-color=lavender] { background:#B9A3D1 }
+.chartBook .fiveComparison .eduKey { min-height:24px; gap:4px 10px }

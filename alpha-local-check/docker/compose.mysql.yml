@@ -1,0 +1,29 @@
+# 로컬에서 실제 RDS와 같은 MySQL 8.4로 확인할 때:
+#   docker compose -f compose.yml -f compose.mysql.yml up -d --build
+# 빈 DB로 시작하므로 종목·일봉은 docker/README.md 의 적재 명령으로 넣는다.
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: localroot
+      MYSQL_DATABASE: alpha
+      MYSQL_USER: alpha
+      MYSQL_PASSWORD: alphapass
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ualpha", "-palphapass"]
+      interval: 5s
+      retries: 30
+  api:
+    environment:
+      DB_URL: mysql+pymysql://alpha:alphapass@db:3306/alpha?charset=utf8mb4
+    depends_on:
+      db: {condition: service_healthy}
+  batch:
+    environment:
+      DB_URL: mysql+pymysql://alpha:alphapass@db:3306/alpha?charset=utf8mb4
+volumes:
+  mysql:

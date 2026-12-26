@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.1",
+  "description": "투자자별 공통 파이프라인 설정. 수집·추출·Chunking·검색이 같은 코드로 투자자만 바꿔 동작하도록 투자자별 차이를 여기에 모은다. enabled=false는 자료 범위 미확정.",
+  "defaults": {
+    "rerank": {
+      "enabled": true,
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": null,
+      "top_n": 30,
+      "max_length": 1024,
+      "batch_size": 16,
+      "status": "provisional (2026-12-02 팀) — 개발 파이프라인 잠정 기본값. 운영(서비스) 설정 아님",
+      "alternative_top_n": 20,
+      "decision": "docs/decisions/020-n30-provisional-default.md",
+      "note": "공통 기본값(모든 투자자가 이 값으로 시작). 투자자 항목에 \"rerank\": {...}를 두면 그 키만 덮어쓴다. top_n 30은 dev v8 근거(근거 약함)의 잠정 기본, N20은 비교·대체 설정(--rerank-top-n 20). 운영 설정은 GPU 지연 측정·독립 평가(test v2) 후 확정. enabled=true: 개발 파이프라인(search·evaluate)에서 재정렬이 기본으로 켜짐. 노트북 CPU에서는 질의당 약 34초(N30)라 Dense만 쓰는 실행(평가 기준선 재현 등)은 --no-rerank로 선택. 필터 모드는 retrieval.filter_mode(2026-12-02 공통화부터 설정, search·Context Builder 기본 year+speaker_q, evaluate는 --filter 명시). max_length 1024는 잘림 점검(docs/retrieval_guide.md 15.6) 후 결정(2026-12-02)"
+    },
+    "retrieval": {
+      "filter_mode": "year+speaker_q",
+      "year_filter": true,
+      "year_doc_patterns": null,
+      "speaker_q_min_known_speakers": 2,
+      "note": "공통 기본값(2026-12-02, 공통화 A). 투자자 항목의 \"retrieval\": {...}가 키 단위로 덮어쓴다. filter_mode는 search·Context Builder가 --filter를 생략했을 때 쓰는 값(evaluate는 과거 실행 재현을 위해 기본 none 유지). year_filter=false면 'year' 계열 모드에서도 연도 조건을 만들지 않는다. year_doc_patterns(정규식: ko/en/en_reverse)가 null이면 연도 인식 안 함 — 연도+문서 유형 단어('1988년 서한')는 투자자마다 문서 유형이 달라서 투자자 설정에 둔다. speaker_q·year+speaker_q의 화자 조건은 known_speakers가 이 값 이상인 투자자에서만 만든다(화자가 1명뿐이면 거를 대상이 없음)."
+    },
+    "attribution": {
+      "values": [
+        "self",
+        "other_person",
+        "institution",
+        "interviewer",
+        "third_party",
+        "unknown"
+      ],
+      "role_speakers": {
+        "interviewer": "interviewer",
+        "host": "interviewer",
+        "questioner": "interviewer",
+        "institution": "institution",
+        "third_party": "third_party"
+      },
+      "fallback": "unknown",
+      "note": "스키마 1.1(결정 021). Chunk·블록의 speaker에서 발언 주체 구분을 유도하는 규칙. ① speaker == primary_speaker → self ② speaker가 role_speakers 키이거나 투자자의 institution_speakers에 있으면 해당 값(institution_speakers → institution) ③ known_speakers의 다른 인물 → other_person(이름은 speaker에) ④ 그 밖(없음·모름) → 문서 attribution(manifest, 있으면) 또는 fallback(unknown). 저장된 버핏 chunk·index는 다시 쓰지 않고 읽을 때 이 규칙으로 유도한다. 한계: speaker는 블록 단위라 블록 안의 짧은 인용(버핏 글 속 그레이엄 문장 등)은 구분하지 못한다."
+    },
+    "context": {
+      "status": "임시값(2026-12-02, Context Builder v1). 2026-12-04 결정 026: 모델 의존 값(model_context_tokens 8192·answer_reserve_tokens 1200) 제거",
+      "max_evidence_tokens": null,
+      "max_evidence_chars": null,
+      "chars_per_token": 3.5,
+      "top_k": 5,
+      "dedup_jaccard_threshold": 0.9,
+      "dedup_shingle_chars": 5,
+      "keep_cross_year_duplicates_default": true,
+      "confidence_bands": {
+        "high": 0.6,
+        "medium": 0.05,
+        "basis": "dev v8 답 있는 51문항 top-1 Reranker 점수(N30·저장 점수): p10 .039, p25 .209, 중앙값 .633. B1 dev 저장 점수 없음 — retrieval_guide 19절"
+      },
+      "note": "길이 예산(결정 026): 모델 컨텍스트 길이·답변 예약·프롬프트 지시문 길이는 RAG가 정하지 않는다. 호출하는 쪽이 max_evidence_tokens(TokenCounter로 셈) 또는 max_evidence_chars(글자 수)를 넘기면 근거 블록(머리줄+본문) 길이로 순위대로 넣고 잘린 근거 id를 기록, 없으면(null) 자르지 않음. 기본 TokenCounter는 CharCounter(글자 수 / chars_per_token, 모델 무관 추정) — 호출하는 쪽 토크나이저로 교체 가능. confidence_bands는 retrieval_confidence(참고 지표) 구간 경계로, 값과 근거는 docs/retrieval_guide.md 19절. top_k: 패키지에 넣을 검색 결과 수(검색 평가 k=5와 같음). 같은 문서 합치기는 겹치거나 맞닿은 Chunk만(v1)."
+    }
+  },
+  "personas": {
+    "buffett": {
+      "display_name_ko": "워런 버핏",
+      "display_name_en": "Warren Buffett",
+      "enabled": true,
+      "primary_speaker": "buffett",
+      "known_speakers": [
+        "buffett",
+        "munger",
+        "graham"
+      ],
+      "name_aliases_ko": [
+        "버핏",
+        "워런 버핏"
+      ],
+      "name_aliases_en": [
+        "Buffett",
+        "Warren Buffett"
+      ],
+      "other_speaker_aliases": {
+        "munger": [
+          "멍거",
+          "찰리",
+          "Munger",
+          "Charlie"
+        ]
+      },
+      "manifest": "data/manifest/buffett_manifest.json",
+      "extract_rules": "data/manifest/buffett_extract_rules.json",
+      "retrieval": {
+        "year_doc_patterns": {
+          "ko": "((?:19|20)\\d{2})\\s*년(?:도)?\\s*(?:의\\s*)?(?:주주\\s*)?(?:서한|편지|연례\\s*서한)",
+          "en": "\\b((?:19|20)\\d{2})\\s+(?:annual\\s+)?(?:letter|shareholder letter)\\b|\\bletter\\s+(?:for|of)\\s+((?:19|20)\\d{2})\\b"
+        },
+        "note": "버핏의 연도 지목 문서는 주주서한. 정규식은 2026-12-02 이전 filters.py 상수와 같은 값(회귀 테스트로 확인)."
+      }
+    },
+    "dalio": {
+      "display_name_ko": "레이 달리오",
+      "display_name_en": "Ray Dalio",
+      "enabled": true,
+      "primary_speaker": "dalio",
+      "known_speakers": [
+        "dalio"
+      ],
+      "name_aliases_ko": [
+        "달리오",
+        "레이 달리오"
+      ],
+      "name_aliases_en": [
+        "Dalio",
+        "Ray Dalio"
+      ],
+      "manifest": "data/manifest/dalio_manifest.json",
+      "extract_rules": "data/manifest/dalio_extract_rules.json",
+      "retrieval": {
+        "year_filter": false,
+        "note": "문서 유형별 연도 지목 표현은 자료 확정 후 정함"
+      },
+      "institution_speakers": [
+        "bridgewater"
+      ]
+    },
+    "wood": {
+      "display_name_ko": "캐시 우드",
+      "display_name_en": "Cathie Wood",
+      "enabled": true,
+      "primary_speaker": "wood",
+      "known_speakers": [
+        "wood"
+      ],
+      "name_aliases_ko": [
+        "캐시 우드",
+        "우드"
+      ],
+      "name_aliases_en": [
+        "Cathie Wood",
+        "Wood"
+      ],
+      "manifest": "data/manifest/wood_manifest.json",
+      "extract_rules": "data/manifest/wood_extract_rules.json",
+      "retrieval": {
+        "year_filter": false,
+        "note": "문서 유형별 연도 지목 표현은 자료 확정 후 정함"
+      },
+      "institution_speakers": [
+        "ark"
+      ]
+    },
+    "burry": {
+      "display_name_ko": "마이클 버리",
+      "display_name_en": "Michael Burry",
+      "enabled": true,
+      "primary_speaker": "burry",
+      "known_speakers": [
+        "burry"
+      ],
+      "name_aliases_ko": [
+        "마이클 버리",
+        "버리"
+      ],
+      "name_aliases_en": [
+        "Michael Burry",
+        "Burry"
+      ],
+      "manifest": "data/manifest/burry_manifest.json",
+      "extract_rules": "data/manifest/burry_extract_rules.json",
+      "retrieval": {
+        "year_filter": false,
+        "note": "문서 유형별 연도 지목 표현은 자료 확정 후 정함"
+      },
+      "institution_speakers": [
+        "scion"
+      ]
+    },
+    "dennis": {
+      "display_name_ko": "리처드 데니스",
+      "display_name_en": "Richard Dennis",
+      "enabled": true,
+      "primary_speaker": "dennis",
+      "known_speakers": [
+        "dennis"
+      ],
+      "name_aliases_ko": [
+        "리처드 데니스",
+        "데니스"
+      ],
+      "name_aliases_en": [
+        "Richard Dennis",
+        "Dennis"
+      ],
+      "manifest": "data/manifest/dennis_manifest.json",
+      "extract_rules": "data/manifest/dennis_extract_rules.json",
+      "retrieval": {
+        "year_filter": false,
+        "note": "문서 유형별 연도 지목 표현 없음(2026-12-05)"
+      },
+      "institution_speakers": [],
+      "note": "2026-12-05 추가. 터틀 참가자 문서의 화자 curtis_faith는 known_speakers에 넣지 않음 — 문서 attribution(other_person)으로 귀속되고 speaker_q 필터(알려진 화자 2명 이상)는 켜지지 않는다(다른 1인 화자 투자자와 같은 동작)"
+    },
+    "asness": {
+      "display_name_ko": "클리프 애스니스",
+      "display_name_en": "Cliff Asness",
+      "enabled": true,
+      "primary_speaker": "asness",
+      "known_speakers": [
+        "asness"
+      ],
+      "name_aliases_ko": [
+        "클리프 애스니스",
+        "애스니스",
+        "아스네스"
+      ],
+      "name_aliases_en": [
+        "Cliff Asness",
+        "Clifford Asness",
+        "Asness"
+      ],
+      "manifest": "data/manifest/asness_manifest.json",
+      "extract_rules": "data/manifest/asness_extract_rules.json",
+      "retrieval": {
+        "year_filter": false,
+        "note": "문서 유형별 연도 지목 표현 없음(2026-12-05)"
+      },
+      "institution_speakers": [
+        "aqr"
+      ],
+      "note": "2026-12-05 추가. AQR 기관 자료는 aqr 화자(institution)로 받을 수 있게 두었으나 aqr.com 약관상 자동 수집하지 않아 현재 0건"
+    }
+  }
+}

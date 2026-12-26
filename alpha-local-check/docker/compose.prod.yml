@@ -1,0 +1,59 @@
+# EC2 배포용 (단독 파일, compose.yml과 같이 쓰지 않는다). 설정은 backend/.env 에서 읽는다
+# (DB_URL=RDS, JWT_SECRET, GOOGLE_CLIENT_ID, S3_BUCKET, UPLOAD_TOKEN, DART_API_KEY, ROLE …).
+# 이미지는 PC에서 빌드해 docker load 로 가져온다(t3.micro에서 빌드하지 않음).
+#   api EC2:   docker compose -f compose.prod.yml up -d web api
+#   batch EC2: docker compose -f compose.prod.yml run --rm -T batch python batch/<작업>.py
+name: alpha
+
+x-log: &log
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+services:
+  api:
+    # 챗봇(alpha-persona-gemini)이 들어 있는 이미지. 챗봇은 backend/.env 의 CHAT_ENABLED=1 과 GEMINI_API_KEY 로 켠다
+    image: alpha-debate:latest
+    command: ["sh", "-c", "python init_db.py && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips='*'"]
+    restart: unless-stopped
+    env_file: ../backend/.env
+    environment:
+      APP_ENV: prod
+      PERSONA_BOT_DIR: /persona
+      PERSONA_WEB_SEARCH: "0"   # 무료 키로는 웹 검색이 안 되고 호출만 쓴다
+      PERSONA_QA_LOG: "0"
+    volumes:
+      - ../backend/logs:/app/logs
+    logging: *log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+
+  web:
+    image: alpha-web:latest
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:8080:80"   # HTTPS는 EC2 호스트 Nginx(certbot)가 받아 여기로 넘긴다
+    logging: *log
+
+  # 주간 논쟁 전용(batch 서버만). 이미지는 docker/Dockerfile.debate
+  debate:
+    image: alpha-debate:latest
+    profiles: [batch]
+    env_file: ../backend/.env
+    environment:
+      APP_ENV: prod
+      GEMINI_RETRY_BUDGET: "120"   # 무료 등급 분당 한도에 걸리면 이만큼(초)까지 기다린다
+    volumes:
+      - ../backend/logs:/app/logs
+
+  batch:
+    image: alpha-api:latest
+    profiles: [batch]
+    env_file: ../backend/.env
+    environment:
+      APP_ENV: prod
+    volumes:
+      - ../backend/logs:/app/logs

@@ -1,0 +1,164 @@
+.exPage{word-break:keep-all;overflow-wrap:anywhere}.exHead,.exProgress span,.exPop header,.exPair,.exSummary{display:flex;align-items:center;justify-content:space-between;gap:16px}.exHead small{color:var(--brand);font-weight:700}.exHead h1{margin-bottom:0}.exProgress{width:145px;max-width:36%;flex:none}.exProgress span{font-size:.9rem;gap:4px;flex-wrap:wrap}.exProgress progress{display:block;margin-top:8px;height:6px}.exStart,.exSummary{margin-top:24px;padding:clamp(20px,3vw,38px);border-radius:10px;background:var(--wash)}.exPage .lcQuizLayout{min-height:300px}.exPage .lcQuizLayout h2,.exPage .lcChoice{text-wrap:balance;line-height:1.55}.exPage .lcChoice{min-height:52px;text-align:left}.exPage .lcChoice b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--neutral);flex:none}.exPage .lcChoice[aria-pressed=true] b{background:#67408b;color:white}.exPage .lcChoice svg{margin-left:auto;flex:none}.exShort{display:grid;gap:12px}.exShort input,.exPair select{font:inherit;padding:11px;background:var(--paper);color:var(--text);border:1px solid var(--rule);border-radius:6px;min-width:0;max-width:100%}.exPair{margin:10px 0}.exOptions,.exMarks{display:flex;gap:8px;flex-wrap:wrap}.exOptions span,.exMarks button{padding:7px 12px;border:1px solid var(--rule);border-radius:6px}.exOptions [data-used=true]{color:var(--secondary-text);text-decoration:line-through}.exPicker{position:relative;color:var(--brand)}.exPicker button,.exMarks button,.exMaterial button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.exPop{position:absolute;bottom:calc(100% + 8px);left:0;z-index:3;width:min(276px,84vw);padding:14px;border:1px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--text);animation:exPop .2s ease-out}.exPop.wide{width:min(440px,84vw)}.exPop header button{border:0;background:transparent;color:inherit;padding:6px}.exNumbers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}.wide .exNumbers{grid-template-columns:repeat(10,1fr)}.exNumbers button{min-height:32px;padding:2px;background:var(--paper);color:var(--secondary-text);border:1px solid var(--rule);border-radius:5px}.exNumbers [data-state="현재 문제"]{background:#67408b;color:white}.exNumbers [data-state="답변 완료"]{background:var(--wash);color:var(--brand)}.exModal{background:var(--paper);color:var(--text);border:1px solid var(--rule);border-radius:10px;padding:24px;max-width:94vw;max-height:90dvh}.exModal::backdrop{background:#0007}.exSummary{justify-content:flex-start}.exScore{position:relative;width:108px;flex:none}.exScore svg{display:block;transform:rotate(-90deg);fill:none;stroke:var(--rule);stroke-width:6}.exScore circle+circle{stroke:var(--brand)}.exScore strong{position:absolute;inset:0;display:grid;align-content:center;text-align:center;font-size:2rem}.exScore small{font-size:.85rem}.exMarks button[data-correct=true]{color:#185a3a;background:#e3f4e9}.exMarks button[data-correct=false]{color:#822d35;background:#fbeaec}.exLessons{display:grid;gap:8px}.exLessons a{color:var(--brand);text-decoration:underline}.exReview,.exMaterial{margin-top:22px}.exMaterial img,.exZoom img{max-width:100%;height:auto}.exMaterial>button{margin-top:8px}.exZoom{max-width:85vw;overflow:auto}.exZoom img{min-width:1000px}.exLedger{padding:3%;border-radius:8px;background:#f9f8f5;color:#222}.exLedger strong{font-size:1.5em}.exLedger table{width:100%;border-collapse:collapse;background:#fff}.exLedger :is(td,th){padding:1% 1.6%;text-align:left;border:1px solid #e5e2dc}.exLedger th{background:#f0eee9}.exLedger small{display:block;margin-top:12px;color:#555}.exZoom .exLedger{min-width:900px;font-size:1.15rem}
+@keyframes exPop{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:540px){.exSummary{align-items:flex-start;flex-direction:column}.exPage .lcQuizLayout{gap:10px}.exPage .lcQuizLayout section{padding:14px}.exPop.wide .exNumbers{grid-template-columns:repeat(5,1fr)}.exLedger{font-size:.8rem}.exLedger td:nth-child(-n+3){min-width:3.4em}.exProgress{width:100px}}
+@media(prefers-reduced-motion:reduce){.exPop{animation:none}}
+
+@media(min-width:741px){
+ .exPage .exChoiceLayout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
+@media(min-width:741px) and (max-width:900px){
+ .exPage .exChoiceLayout{grid-template-columns:minmax(0,1fr)}
+}
+.exChoiceLayout .lcChoice span{flex:1;min-width:0;text-wrap:pretty}
+
+main.exSolving{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;
+ padding-block:18px 16px;min-height:0;max-height:calc(100dvh - 66px);box-sizing:border-box
+}
+.exSolving>.lcCrumb{flex:none;margin:0 0 12px;padding:0;border:0;font-size:.9rem}
+.exSolving>.exHead{flex:none;padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.exSolving>.exHead h1{margin:4px 0 0}
+.exSolving .exQuestionBody{min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:12px}
+.exSolving .exQuestionBody>.exMaterial{margin:0 0 18px}
+.exSolving .lcQuizLayout{margin:0;min-height:0;align-items:start;column-gap:clamp(24px,3vw,48px)}
+.exSolving .lcQuizLayout>section{padding:0;border:0;border-radius:0;min-width:0}
+.exQuestionNumber{display:flex;align-items:center;gap:10px;color:var(--brand)}
+.exQuestionNumber b{font-size:clamp(32px,2.5vw,36px);line-height:1.15;font-weight:700}
+.exQuestionNumber span{font-size:.91rem;font-weight:600}
+.exSolving .lcQuizLayout h2{margin:12px 0 8px}
+.exSolving .lcQuizLayout p{margin:0}
+.exSolving .exChoiceLayout>section:last-child{display:grid;gap:9px}
+.exSolving .lcChoice{margin:0}
+.exSolving>footer.lcActions{flex:none;margin:20px 0 0;padding:0;border:0}
+@media(min-width:901px){.exSolving .lcQuizLayout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+@media(max-width:900px){.exSolving .lcQuizLayout{grid-template-columns:minmax(0,1fr);row-gap:16px}}
+@media(max-height:450px){main.exSolving{max-height:none}.exSolving .exQuestionBody{overflow:visible}}
+
+.exSubparts{white-space:pre-line;line-height:1.65}.exShort + .exShort{margin-top:12px}
+
+main.exImageExam{height:calc(100dvh - 66px)}
+.exImageExam .exQuestionBody{flex:1;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.exImageExam .exQuestionNumber{flex:none}
+.exSplit{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.exResponse{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0}
+.exResponse h2,.exViewer h3{margin:0}
+.exResponse>p{margin:8px 0 14px}
+.exResponse .lcChoice{margin-bottom:8px}
+.exViewer.exMaterial{min-width:0;min-height:0;max-width:850px;margin:0;display:flex;flex-direction:column;align-items:stretch}
+.exViewer>header,.exZoomTools{flex:none;display:flex;align-items:center;gap:8px}
+.exViewer>header{justify-content:space-between;margin-bottom:8px}
+.exCanvas{min-height:0;flex:1;max-height:520px;overflow:hidden;overscroll-behavior:contain}
+.exCanvas[data-zoomed=true]{overflow:auto;cursor:grab;touch-action:none;user-select:none}
+.exCanvas[data-zoomed=true]:active{cursor:grabbing}
+.exScaledBounds{position:relative;overflow:clip;margin-inline:auto}
+.exScaledBounds>div{position:absolute;left:0;top:0}
+.exScaledBounds img{display:block;width:100%;height:auto}
+.exZoomTools{justify-content:center;margin-top:6px}
+.exZoomTools button{border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);padding:6px}
+.exZoomTools button:disabled{opacity:.45}
+.exZoomTools output{font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+@media(max-width:740px){
+ .exImageExam .exQuestionBody{overflow:auto;display:block}
+ .exSplit{display:flex;flex-direction:column;gap:16px}
+ .exCanvas{flex:none;height:min(34dvh,300px)}
+ .exResponse{overflow:visible}
+}
+
+/* The navigation takes its intrinsic row. The exam owns the remaining viewport. */
+.app:has(>main.exSolving){height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+main.exImageExam{height:auto;max-height:none;padding-block:10px 8px}
+.exSolving+.commonFooter,body:has(.exSolving)>#root+div:has(a[download]){display:none}
+.exImageExam>.lcCrumb{margin-bottom:5px}
+.exImageExam>.exHead{padding-bottom:5px}
+.exImageExam .exQuestionBody{margin-top:6px;gap:5px}
+.exImageExam>footer.lcActions{margin-top:8px}
+.exViewer>header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:5px}
+.exViewer .exZoomTools{margin:0 0 0 auto;gap:4px;justify-content:flex-end}
+.exZoomTools .secondary{width:auto;min-height:30px;padding:3px 8px}
+.exResponse>p{margin:4px 0 8px}
+.exResponse .lcChoice{padding:7px 12px;margin-bottom:5px;word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:741px) and (max-width:1500px){.exSplit{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}}
+@media(max-height:450px){.app:has(>main.exImageExam){height:auto;min-height:100dvh}.exImageExam .exSplit{min-height:320px}}
+
+dialog.expandedMaterial{width:fit-content;max-width:92vw;max-height:90dvh;box-sizing:border-box;margin:auto;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:10px}
+.expandedMaterial::backdrop{background:#0007}
+.expandedMaterial .exViewer{max-width:none}
+.expandedMaterial .exCanvas{flex:none;width:100%;height:auto}
+.expandedMaterial .exCanvas img{object-fit:contain}
+.expandedMaterial .exLedger :is(th,td):nth-child(-n+3){white-space:nowrap}
+.expandedMaterial .exLedger :is(p,small){color:#555}
+
+main.exSolving{height:auto;max-height:none;padding-bottom:0}
+.exSolving .exQuestionBody{flex:1;min-height:0;overflow:auto}
+.exImageExam .exQuestionBody{overflow:hidden}
+.exSolving{--number-active:#67408b;--number-done:var(--wash);--number-text:var(--brand);--number-empty:var(--paper)}
+.examLegend{display:flex;align-items:center;gap:14px;margin-left:auto;white-space:nowrap}
+.examLegend span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+.examLegend i,.examStrip button{background:var(--number-empty);border:1px solid var(--rule);color:var(--ink)}
+.examLegend i{width:11px;height:11px;border-radius:3px}
+.exSolving [data-status=done]{background:var(--number-done);color:var(--number-text);border-color:var(--number-text)}
+.exSolving [data-status=current]{background:var(--number-active);color:white;border-color:var(--number-active)}
+.examNavigation{flex:none;display:grid;grid-template-columns:1fr minmax(0,max-content) 1fr;align-items:center;gap:12px;min-height:68px;padding:6px 0;box-sizing:border-box;border-top:1px solid var(--rule);background:var(--paper)}
+.examNavigation>.secondary,.examNavigation>.primary{height:42px;min-height:0;white-space:nowrap}
+.examPrevious{justify-self:start}.examNext{justify-self:end}.examPrevious:disabled{opacity:.48}
+.examSequence{width:max-content;max-width:100%;min-width:0}
+.examStrip{position:relative;display:flex;gap:8px;max-width:472px;overflow-x:auto;scrollbar-width:none}
+.examStrip::-webkit-scrollbar{display:none}
+.examStrip button{flex:0 0 40px;height:40px;padding:0;border-radius:7px;font-weight:600;font-variant-numeric:tabular-nums}
+.examStrip button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.examSlider{display:block;width:100%;height:12px;margin:2px 0 0;appearance:none;background:transparent;cursor:pointer}
+.examSlider::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:var(--rule)}
+.examSlider::-webkit-slider-thumb{appearance:none;width:32px;height:7px;margin-top:-1px;border-radius:4px;background:var(--number-active)}
+.examSlider::-moz-range-track{height:5px;border-radius:4px;background:var(--rule)}
+.examSlider::-moz-range-thumb{width:32px;height:7px;border:0;border-radius:4px;background:var(--number-active)}
+@media(max-width:860px){.examLegend{display:none}}
+@media(max-width:760px){
+ .examNavigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-block:5px}
+ .examSequence{grid-column:1/-1;grid-row:1;justify-self:center;width:min(100%,472px)}
+ .examStrip{gap:clamp(2px,1vw,8px);max-width:100%}
+ .examStrip button{flex-basis:clamp(22px,8.2vw,40px);height:34px}
+ .exImageExam .exQuestionBody{overflow:auto}
+}
+@media(max-height:450px){.app:has(>main.exSolving){height:100dvh}.exSolving .exQuestionBody{overflow:auto}}
+
+.exSolving .examColumns{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.examColumns .examAnswers{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.examAnswers .exShort{min-width:0;margin:0}
+.examAnswers :is(input,select){width:100%}
+.examAnswers .exPair{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.examColumns .exViewer{margin-top:16px}
+.examColumns .exCanvas{flex:none;width:100%;height:auto;max-height:min(48dvh,520px)}
+@media(max-width:900px){
+ .exSolving .examColumns{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+.examColumns .lcChoice span{flex:1;min-width:0}
+.examColumns .examCase,.resultDialog .examCase{white-space:pre-line;color:var(--ink);margin:12px 0;line-height:1.6}
+.exViewer.exGallery{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;column-gap:4px;align-items:center}
+.exGallery>header{grid-column:1/-1}
+.exGallery h3{white-space:nowrap;font-variant-numeric:tabular-nums}
+.exGallery>.exCanvas{min-width:0;width:100%;height:auto;max-height:52dvh;display:flex;align-items:safe center}
+.exGallery .exScaledBounds{flex:none}
+.exGallery>button{display:grid;place-items:center;min-height:42px;padding:0;color:var(--brand);background:var(--wash);border:1px solid var(--rule);border-radius:7px}
+.exGallery>button:disabled{opacity:.4}
+.exGallery>button:hover:not(:disabled){border-color:var(--brand)}
+@media(max-width:540px){
+ .exGallery>header{flex-direction:column;align-items:stretch}
+ .exGallery .exZoomTools{margin:0;justify-content:space-between}
+ .examColumns .examAnswers{padding-bottom:12px}
+}
+.exSolving .exQuestionNumber+.examColumns{margin-top:12px}
+.exSolving .examColumns>section>:first-child{margin-top:0}
+.examCase strong,.examCase span{display:block}
+.examCase>div+div{margin-top:8px}
+.examCase,.examStatements{word-break:keep-all;overflow-wrap:anywhere}
+.examStatements{border:1px solid var(--rule);border-radius:8px;padding:14px;line-height:1.55}
+.statementRow{display:grid;grid-template-columns:1.6em minmax(0,1fr);margin-top:8px}
+.resultDialog .examStatements{margin-bottom:14px}
+.exSolving .examColumns .examStem>h2{margin-top:0}
+@media(min-width:901px){
+ .exSolving .examColumns:has(.examStem){row-gap:16px}
+ .examColumns>section:has(>.examStem){display:contents}
+ .examColumns .examStem>:last-child{margin-bottom:0}
+ .examColumns .examStem+.exViewer{grid-area:2 / 1;margin-top:0}
+ .examColumns:has(.examStem)>.examAnswers{grid-area:2 / 2}
+}

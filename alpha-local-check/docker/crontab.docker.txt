@@ -1,0 +1,14 @@
+# EC2 #2 (batch) crontab — Docker 배포용. backend/batch/crontab.txt 와 시간·순서 동일, 실행만 컨테이너로.
+# 서버 시간대 Asia/Seoul. 08:30~17:55 안에만 작업. 등록: crontab ~/docker/crontab.docker.txt
+B=/home/ubuntu/backend
+RUN=docker compose -f /home/ubuntu/docker/compose.prod.yml run --rm -T batch python
+50 15 * * 1-5  cd $B && $RUN batch/collect_market.py >> logs/collect.log 2>&1; $RUN batch/fill_orders.py >> logs/fill.log 2>&1; $RUN batch/make_briefing.py >> logs/briefing.log 2>&1
+20 16 * * 1-5  cd $B && $RUN batch/fill_orders.py >> logs/fill.log 2>&1
+# 브리핑 해설 다시 시도: 이미 만든 인물은 건너뛴다 (.env 에 BRIEFING_AI=1 일 때만 동작)
+30 16 * * 1-5  cd $B && $RUN batch/make_briefing.py >> logs/briefing.log 2>&1
+0 17 * * 1-5  cd $B && $RUN batch/make_briefing.py >> logs/briefing.log 2>&1
+# 주 1회: 의견 카드·논쟁 (.env 에 CARDS_AI=1, DEBATE_AI=1 일 때만). 이미 만든 주는 건너뛴다. 뒤의 두 줄은 다시 시도와 금요일 휴일용
+10 16 * * 5  bash $B/deploy/weekly.sh >> $B/logs/weekly.log 2>&1
+10 17 * * 5  bash $B/deploy/weekly.sh >> $B/logs/weekly.log 2>&1
+0 9 * * 1  bash $B/deploy/weekly.sh >> $B/logs/weekly.log 2>&1
+*/5 8-17 * * 1-5  cd $B && $RUN batch/ingest_handoff.py >> logs/ingest.log 2>&1

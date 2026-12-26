@@ -1,0 +1,38 @@
+{
+  "task": "asness",
+  "device": "cuda",
+  "features": [
+    "mom",
+    "mom_pct",
+    "ret1m",
+    "ret3m",
+    "ret6m",
+    "vol60",
+    "pos_52w",
+    "log_tv60",
+    "kospi_ret1m",
+    "kospi_ret12m",
+    "kospi_above_ma200",
+    "kospi_vol60",
+    "kosdaq_ret1m",
+    "kosdaq_ret12m",
+    "kosdaq_above_ma200",
+    "kosdaq_vol60",
+    "PBR",
+    "value_pct",
+    "combo_pct",
+    "log_mcap"
+  ],
+  "seq": {
+    "L": 50,
+    "stride": 5
+  },
+  "folds": 7,
+  "minutes": 0.7,
+  "pos_rate_mean": 0.4993907094889382,
+  "prauc_mlp_mean": 0.5372520018639914,
+  "prauc_lstm_mean": 0.5395677782158471,
+  "prauc_transformer_mean": 0.5432314931818235,
+  "prauc_lgbm_mean_same_folds": 0.5420645947556334,
+  "prauc_logit_mean_same_folds": 0.5447569103391489
+}

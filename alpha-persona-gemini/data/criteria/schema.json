@@ -1,0 +1,577 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "persona-criteria/v2",
+ "title": "투자자 페르소나 정량 기준 v2 (공통 스키마)",
+ "description": "criteria_tool.evaluate_v2()가 읽는 형식. 투자자별 코드 없이 metric·rule·on_missing·not_applicable·summary만으로 판정한다. 의미 검사(metric 이름, 원칙 연결, 원문 대조)는 validate_v2.py가 한다.",
+ "type": "object",
+ "required": [
+  "schema",
+  "persona",
+  "display_name",
+  "version",
+  "as_of",
+  "derived_from",
+  "summary",
+  "criteria",
+  "principles"
+ ],
+ "properties": {
+  "schema": {
+   "const": "persona-criteria/v2"
+  },
+  "persona": {
+   "type": "string",
+   "pattern": "^[a-z]+$"
+  },
+  "display_name": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^v2\\.\\d+$"
+  },
+  "as_of": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "derived_from": {
+   "type": "object",
+   "required": [
+    "file",
+    "ref",
+    "sha256"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "note": {
+   "type": "string"
+  },
+  "team_note": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "object",
+   "required": [
+    "template"
+   ],
+   "properties": {
+    "count_roles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/role"
+     }
+    },
+    "template": {
+     "type": "string",
+     "description": "변수: {n} 집계 대상 기준 수, {pass} 충족 수, {partial} 부분 수, {v[기준id]} 그 기준 줄의 값(없으면 상태)"
+    },
+    "unknown_suffix": {
+     "type": "string",
+     "description": "변수: {unknown} 확인 필요·자료 없음 수(0이면 붙이지 않음)"
+    },
+    "bands": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "min_pass",
+       "text"
+      ],
+      "properties": {
+       "min_pass": {
+        "type": "integer"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "all_pass_suffix": {
+     "type": "string"
+    }
+   }
+  },
+  "role_status": {
+   "type": "object",
+   "description": "역할별 상태 이름 바꾸기. 예: warning에서 충족→경고 해당",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "$ref": "#/$defs/status"
+    }
+   }
+  },
+  "criteria": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/criterion"
+   }
+  },
+  "principles": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/principle"
+   }
+  },
+  "output_rule": {
+   "type": "string"
+  },
+  "reference": {
+   "type": "object"
+  },
+  "limits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "$defs": {
+  "role": {
+   "enum": [
+    "core",
+    "filter",
+    "supplementary",
+    "warning",
+    "question"
+   ]
+  },
+  "status": {
+   "enum": [
+    "충족",
+    "부분",
+    "미충족",
+    "자료 없음",
+    "확인 필요",
+    "해당 없음",
+    "경고 해당",
+    "경고 아님",
+    "참고"
+   ]
+  },
+  "op": {
+   "enum": [
+    ">=",
+    "<=",
+    ">",
+    "<"
+   ]
+  },
+  "cmp": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "op",
+      "value"
+     ],
+     "properties": {
+      "op": {
+       "$ref": "#/$defs/op"
+      },
+      "value": {
+       "type": "number"
+      },
+      "metric": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "between"
+     ],
+     "properties": {
+      "between": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     }
+    }
+   ]
+  },
+  "condition": {
+   "type": "object",
+   "description": "all/any/not 조합, sector_in(업종 목록), present(metric 이름 또는 table:참조표), metric+op+value(metric=self는 이 기준의 값)",
+   "minProperties": 1
+  },
+  "rule": {
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "op",
+      "value"
+     ],
+     "properties": {
+      "type": {
+       "const": "threshold"
+      },
+      "op": {
+       "$ref": "#/$defs/op"
+      },
+      "value": {
+       "type": "number"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "pass"
+     ],
+     "properties": {
+      "type": {
+       "const": "bands"
+      },
+      "pass": {
+       "$ref": "#/$defs/cmp"
+      },
+      "fail": {
+       "$ref": "#/$defs/cmp"
+      },
+      "else": {
+       "$ref": "#/$defs/status"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "rules"
+     ],
+     "properties": {
+      "type": {
+       "const": "any_of"
+      },
+      "rules": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/cmp"
+       },
+       "minItems": 1
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type",
+      "reason"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "manual",
+        "question"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      },
+      "question": {
+       "type": "string"
+      },
+      "value_from": {
+       "type": "string"
+      },
+      "reference": {
+       "type": "object",
+       "properties": {
+        "tool": {
+         "type": "string"
+        },
+        "field": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "const": "info"
+      }
+     },
+     "description": "판정하지 않고 값(숫자 또는 문장)만 보여 준다. 상태는 '참고'(값이 없으면 on_missing)"
+    }
+   ]
+  },
+  "criterion": {
+   "type": "object",
+   "required": [
+    "id",
+    "key",
+    "label",
+    "role",
+    "rule",
+    "why",
+    "principles",
+    "source"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "key": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "role": {
+     "$ref": "#/$defs/role"
+    },
+    "metric_desc": {
+     "type": "string"
+    },
+    "metric": {
+     "type": "object",
+     "required": [
+      "key"
+     ],
+     "properties": {
+      "key": {
+       "type": "string"
+      },
+      "params": {
+       "type": "object"
+      },
+      "unit": {
+       "type": "string"
+      },
+      "decimals": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "compare": {
+       "enum": [
+        "raw",
+        "rounded"
+       ]
+      },
+      "period": {
+       "type": "string"
+      },
+      "outputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "rule": {
+     "$ref": "#/$defs/rule"
+    },
+    "threshold_text": {
+     "type": "string"
+    },
+    "on_missing": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "if": {
+        "$ref": "#/$defs/condition"
+       },
+       "status": {
+        "$ref": "#/$defs/status"
+       },
+       "value": {
+        "type": "number"
+       },
+       "reason": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "not_applicable": {
+     "type": "object",
+     "required": [
+      "if"
+     ],
+     "properties": {
+      "if": {
+       "$ref": "#/$defs/condition"
+      },
+      "keep_value": {
+       "type": "boolean"
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "why": {
+     "type": "string"
+    },
+    "principles": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "source": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "data": {
+     "type": "object"
+    }
+   }
+  },
+  "principle": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "text",
+    "source",
+    "evidence_status",
+    "evidence"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "evidence_status": {
+     "enum": [
+      "verified",
+      "partial",
+      "not_in_local_sources"
+     ]
+    },
+    "added_in": {
+     "type": "string"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "object",
+        "required": [
+         "kind",
+         "quote",
+         "doc",
+         "path"
+        ],
+        "properties": {
+         "kind": {
+          "const": "quote"
+         },
+         "quote": {
+          "type": "string"
+         },
+         "doc": {
+          "type": "string"
+         },
+         "path": {
+          "type": "string"
+         }
+        }
+       },
+       {
+        "type": "object",
+        "required": [
+         "kind",
+         "claim",
+         "path"
+        ],
+        "properties": {
+         "kind": {
+          "const": "data"
+         },
+         "claim": {
+          "type": "string"
+         },
+         "path": {
+          "type": "string"
+         },
+         "check": {
+          "type": "object"
+         }
+        }
+       },
+       {
+        "type": "object",
+        "required": [
+         "kind",
+         "doc",
+         "note"
+        ],
+        "not": {
+         "required": [
+          "quote"
+         ]
+        },
+        "properties": {
+         "kind": {
+          "const": "not_in_local_sources"
+         },
+         "doc": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

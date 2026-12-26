@@ -1,0 +1,14 @@
+.pc-summary{display:grid;grid-template-columns:55fr 45fr;align-items:center;background:var(--wash);border-radius:12px;padding:clamp(20px,3vw,38px);font-variant-numeric:tabular-nums;color:var(--text)}
+.pc-overview{padding-right:clamp(20px,4vw,60px)}.pc-overview h2{font-size:1.05rem}
+.pc-total{display:block;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.035em;line-height:1.25;margin:.3rem 0;color:var(--text)}
+.pc-gain{font-weight:600;font-size:.95rem}.pc-up{color:#ae303d}.pc-down{color:#295b9c}:root[data-theme=dark] .pc-up{color:#ff9ca3}:root[data-theme=dark] .pc-down{color:#a4caff}
+.pc-summary .pc-overview dl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:16px 0 0;max-width:29rem}
+.pc-overview dl div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.pc-overview dt{color:var(--secondary-text)}.pc-overview dd{font-weight:600}
+.pc-allocation{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.5vw,30px);min-width:0;padding-left:clamp(12px,2vw,32px);border-left:1px solid color-mix(in srgb,var(--brand) 19%,transparent)}
+.pc-donut{flex:0 1 152px;position:relative;min-width:96px}.pc-donut svg{display:block;width:100%;height:auto}.pc-donut>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.pc-donut span,.pc-allocation li{font-size:.9rem}.pc-donut strong{font-size:clamp(1.25rem,2.2vw,1.8rem);color:var(--brand);letter-spacing:-.035em}
+.pc-allocation ul{padding:0;margin:0;list-style:none;flex:1 1 120px;max-width:240px}.pc-allocation li{display:flex;align-items:center;gap:8px;padding-block:3px}.pc-allocation li i{flex:0 0 9px;height:9px;border-radius:50%}.pc-allocation li b{margin-left:auto;white-space:nowrap}
+.pc-history{margin-block:28px;color:var(--text);font-variant-numeric:tabular-nums}
+.pc-history svg{display:block;width:100%;height:200px;touch-action:pan-y}.pc-history svg text{font-size:12px;fill:var(--secondary-text)}
+.pc-history-foot{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;font-size:.875rem;color:var(--secondary-text)}
+.pc-history-foot i{display:inline-block;width:20px;vertical-align:middle;margin-right:6px;border-top:1px dashed var(--secondary-text)}
+@media(max-width:780px){.pc-summary{grid-template-columns:minmax(0,1fr);gap:20px}.pc-overview{padding:0}.pc-summary .pc-overview dl{max-width:none}.pc-allocation{border-left:0;padding:18px 0 0;border-top:1px solid var(--rule);justify-content:flex-start}.pc-donut{flex-basis:124px}.pc-allocation ul{max-width:none}}

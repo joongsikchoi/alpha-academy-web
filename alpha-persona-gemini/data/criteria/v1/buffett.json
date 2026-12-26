@@ -1,0 +1,151 @@
+{
+  "persona": "buffett",
+  "version": "v1",
+  "as_of": "2026-12-03",
+  "note": "기준선 수치는 주주서한의 원칙을 한국 지표로 옮기려고 팀이 정한 값이다. 버핏이 직접 제시한 숫자가 아니다. 13F 모델 점수(규모 효과)는 쓰지 않는다.",
+  "criteria": [
+    {
+      "key": "roe_latest",
+      "label": "최근 ROE",
+      "metric": "PBR ÷ PER × 100 (근사, %)",
+      "rule": ">=",
+      "threshold": 15,
+      "why": "과도한 부채 없이 자기자본 대비 높은 수익률을 내는지가 경영 성과의 기준",
+      "source": "Berkshire Hathaway Shareholder Letter 1979",
+      "data": "quant/data/raw/pbr.parquet",
+      "data_status": "보유",
+      "na_when": "PER<=0(적자·산출 불가)"
+    },
+    {
+      "key": "roe_consistency",
+      "label": "ROE 꾸준함",
+      "metric": "최근 5개 연말 ROE 중 10% 이상인 해 수",
+      "rule": ">=",
+      "threshold": 4,
+      "why": "높은 수익률을 오래 지키는 해자가 있어야 좋은 사업",
+      "source": "Berkshire Hathaway Shareholder Letter 2007",
+      "data": "quant/data/raw/pbr.parquet(연말 마지막 값)",
+      "data_status": "보유"
+    },
+    {
+      "key": "no_loss_years",
+      "label": "적자 없는 이익 이력",
+      "metric": "최근 5개 연말 중 PER 산출 불가(적자) 횟수",
+      "rule": "<=",
+      "threshold": 0,
+      "why": "꾸준한 수익력이 입증된 사업을 선호(인수 기준)",
+      "source": "Berkshire Hathaway Shareholder Letter Acquisition Criteria; Berkshire Hathaway Shareholder Letter 1989",
+      "data": "quant/data/raw/pbr.parquet",
+      "data_status": "보유"
+    },
+    {
+      "key": "leverage",
+      "label": "낮은 부채",
+      "metric": "총자산 ÷ 장부 자기자본(BPS×주식 수), 배",
+      "rule": "<=",
+      "threshold": 2.0,
+      "why": "부채를 적게 써서 위기에도 선택지를 지킴",
+      "source": "Berkshire Owner's Manual; Berkshire Hathaway Shareholder Letter 2017",
+      "data": "dart_fin.parquet(assets) + pbr.parquet(BPS) + marcap.parquet(shares)",
+      "data_status": "보유",
+      "na_when": "금융·보험업(부채가 사업 구조라 이 기준 미적용)"
+    },
+    {
+      "key": "earnings_yield",
+      "label": "합리적 가격",
+      "metric": "PER(배)",
+      "rule": "<=",
+      "threshold": 20,
+      "why": "훌륭한 회사라도 가격이 가치에 비해 합리적이어야 함",
+      "source": "Berkshire Hathaway Shareholder Letter 1989; Benjamin Graham, The Intelligent Investor 20장",
+      "data": "quant/data/raw/pbr.parquet",
+      "data_status": "보유",
+      "na_when": "PER<=0"
+    },
+    {
+      "key": "roic",
+      "label": "투하자본이익률",
+      "metric": "영업이익×(1-세율) ÷ (자기자본+순차입금)",
+      "rule": ">=",
+      "threshold": 12,
+      "why": "성장이 가치를 만들려면 추가 자본보다 높은 수익을 내야 함",
+      "source": "Berkshire Hathaway Shareholder Letter 1992; Berkshire Hathaway Shareholder Letter 2007",
+      "data": "DART 영업이익·부채·자본(backend/batch/load_dart_financials.py 적재분)",
+      "data_status": "미보유(클라우드 학습셋에 없음, 운영 DB 적재 후 채움)"
+    },
+    {
+      "key": "fcf_margin",
+      "label": "FCF 마진(오너 어닝 근사)",
+      "metric": "(영업현금흐름-설비투자) ÷ 매출",
+      "rule": ">=",
+      "threshold": 5,
+      "why": "주주가 실제로 가져갈 수 있는 현금(오너 어닝)",
+      "source": "Berkshire Hathaway Shareholder Letter 1986",
+      "data": "DART 현금흐름표(미수집), capex는 dart_fin.parquet에 있음",
+      "data_status": "미보유"
+    },
+    {
+      "key": "understandable",
+      "label": "이해할 수 있는 사업",
+      "metric": "정성 질문",
+      "rule": "question",
+      "threshold": null,
+      "why": "능력 범위 안의 사업만 평가",
+      "source": "Berkshire Hathaway Shareholder Letter 1996",
+      "data": "사용자 답변",
+      "data_status": "정성",
+      "question": "이 회사가 무엇으로 돈을 버는지 한 문장으로 설명할 수 있나요?"
+    }
+  ],
+  "output_rule": "결과는 '버핏 기준 N개 중 M개 충족'과 기준별 값만 보여 준다. 판정·목표가·매수 의견 없음.",
+  "principles": [
+    {
+      "id": "BUF-P01",
+      "key": "roe_latest",
+      "text": "경영 성과의 기준은 주당순이익 증가가 아니라, 과도한 부채나 회계 기교 없이 자기자본에 대해 높은 수익률을 내는지다.",
+      "source": "Berkshire Hathaway Shareholder Letter 1979"
+    },
+    {
+      "id": "BUF-P02",
+      "key": "roe_consistency",
+      "text": "정말 좋은 사업은 높은 자본수익률을 오래 지켜 줄 튼튼한 해자를 가져야 한다.",
+      "source": "Berkshire Hathaway Shareholder Letter 2007"
+    },
+    {
+      "id": "BUF-P03",
+      "key": "no_loss_years",
+      "text": "버크셔는 꾸준한 수익력이 입증된 회사를 원하고, 미래 전망이나 회생 상황에는 관심이 적다.",
+      "source": "Berkshire Hathaway Shareholder Letter Acquisition Criteria"
+    },
+    {
+      "id": "BUF-P04",
+      "key": "leverage",
+      "text": "부채를 적게 쓰고, 빌린 돈 때문에 하락기를 버티지 못하는 위험을 지지 않는다.",
+      "source": "Berkshire Owner's Manual; Berkshire Hathaway Shareholder Letter 2017"
+    },
+    {
+      "id": "BUF-P05",
+      "key": "earnings_yield",
+      "text": "평범한 회사를 아주 싸게 사는 것보다 훌륭한 회사를 적당한 가격에 사는 것이 낫다.",
+      "source": "Berkshire Hathaway Shareholder Letter 1989"
+    },
+    {
+      "id": "BUF-P06",
+      "key": "circle",
+      "text": "능력 범위의 크기보다 그 경계를 아는 것이 중요하다.",
+      "source": "Berkshire Hathaway Shareholder Letter 1996"
+    },
+    {
+      "id": "BUF-P07",
+      "key": "growth",
+      "text": "성장은 가치 계산의 한 요소이며, 투입 자본보다 높은 수익을 낼 때만 가치를 만든다.",
+      "source": "Berkshire Hathaway Shareholder Letter 1992"
+    },
+    {
+      "id": "BUF-P08",
+      "key": "price_value",
+      "text": "가격은 내는 것이고 가치는 얻는 것이다.",
+      "source": "Berkshire Hathaway Shareholder Letter 2008"
+    }
+  ]
+}

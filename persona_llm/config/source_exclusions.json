@@ -1,0 +1,9 @@
+{
+  "_about": "결정 041(2026-12-08, 팀 결정 카드 '원문 발췌 후보에서만 제외'): 원문 검색·발췌 후보에서 빼는 문서. RagService.get_context가 기본으로 적용한다(options exclude_doc_ids로 바꿀 수 있음, []이면 끔). 원문·청크·색인·카드는 바꾸지 않는다. 날짜는 지어내지 않는다. 되돌리기: 이 목록에서 지우면 된다.",
+  "exclude_from_sources": {
+    "dalio_essay_countries_go_broke_5min": {
+      "reason": "공개일 미확인(date_unverified, 결정 035 보완). 챗봇은 공개일이 없는 원문이 근거 글에 섞이면 그 질문의 근거 글(카드 포함) 전체를 빼므로, 이 글이 원문 상위에 들면 카드까지 빠진다.",
+      "decided": "2026-12-08"
+    }
+  }
+}

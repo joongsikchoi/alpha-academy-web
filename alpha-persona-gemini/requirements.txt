@@ -1,0 +1,10 @@
+# 챗봇 실행에 필요한 패키지(Python 3.9 이상. 학과 서버 시스템 python3 3.9.21에서 pandas 2.3.0·numpy 2.0.2·requests 2.32.5로 확인, 노트북은 3.12)
+pandas
+numpy
+requests
+
+# 재생성 스크립트에서만 필요(챗봇 실행에는 불필요)
+# openpyxl        # 13F 원본 엑셀(old_*_데이터.xlsx) 읽기: scripts/data/
+# scikit-learn    # 달리오 보유 기업 모델: scripts/data/dalio_m1.py
+# jsonschema      # 기준 JSON 스키마 검사를 더 자세히: scripts/criteria/validate_v2.py
+# pypdf           # 원문 PDF 대조: scripts/criteria/validate_v2.py

@@ -1,0 +1,24 @@
+.chartBook .factorRows tbody tr:nth-child(-n+3) td { background:var(--wash) }
+.chartBook .factorRows tbody tr:nth-child(n+4) td { background:var(--quiet) }
+.chartBook .finTool .lcTable { overflow-x:auto; margin:16px 0 }
+.chartBook .finTool :is(td,th) { white-space:nowrap }
+.chartBook .finTool summary { cursor:pointer; color:var(--brand); font-weight:700 }
+.chartBook .finTool .finOptions button { text-align:left; line-height:1.5; word-break:keep-all }
+.chartBook .futurePaths svg > g:has(> path) ~ g > path { stroke-dasharray:6 4 }
+.chartBook .positionAllocation { margin:16px 0 24px }
+.chartBook .positionAllocation>div { display:flex }
+.chartBook .positionAllocation>div:first-of-type { height:22px; margin:8px 0; overflow:hidden; border-radius:4px }
+.chartBook .positionAllocation>div:last-child { flex-wrap:wrap; gap:4px 18px; font-size:15px }
+.chartBook :is(.factorRows,.positionAllocation) i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px }
+.chartBook .gapComparison { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); text-align:center; gap:20px }
+.chartBook .factorReturns { margin:16px 0; font-size:15px }
+.chartBook .factorReturns>div { display:grid; grid-template-columns:54px 1fr; align-items:center; padding-right:58px }
+.chartBook .factorReturns>div:first-child span { grid-column:2; padding-left:58px; text-align:center }
+.chartBook .factorReturns>div>div { margin-left:58px; height:36px; position:relative }
+.chartBook .factorReturns>div>div::after { content:''; position:absolute; left:50%; inset-block:0; border-left:1px solid var(--text) }
+.chartBook .factorReturns>div>div span { position:absolute; top:9px; height:18px }
+.chartBook .factorReturns span b { position:absolute; white-space:nowrap; line-height:18px }
+.chartBook .factorReturns .before { right:calc(100% + 5px) }
+.chartBook .factorReturns .after { left:calc(100% + 5px) }
+.readerBody .chartBook [data-activity="bias-explorer"] .statementList :is(th,td):first-child { width:auto }
+.chartBook .positionAllocation>div:first-of-type span { display:block; height:100%; flex:none }

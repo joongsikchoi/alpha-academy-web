@@ -1,0 +1,166 @@
+{
+ "persona": "asness",
+ "name": "클리프 애스니스",
+ "track": "quant",
+ "version": "v1",
+ "type": "quant_rule",
+ "as_of": "2026-11-24",
+ "rule_engine": "quant/src/asness.py (VME 2013 공개 정의의 한국 주식 적용판)",
+ "note": "AQR 실제 운용 모델은 비공개라 공개 논문 정의만 사용. 아래 기준은 '충족/미충족'으로 표시하는 규칙이며 수익 예측이 아니다. 보조 ML 점수는 관리자 전용이라 여기와 학습 데이터에 넣지 않는다.",
+ "criteria": [
+  {
+   "id": "C1",
+   "name": "유니버스 포함",
+   "metric": "월말 시가총액 큰 순 누적 비중",
+   "rule": "<=",
+   "why": "거래 가능한 큰 종목 위주로 비교(작은 종목은 비용·가격 왜곡이 큼)",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.934; quant/reports/quant-backtest-report.md 3장 (한국 재현 백테스트)",
+   "key": "C1",
+   "label": "유니버스 포함",
+   "rule_text": "누적 90% 안",
+   "threshold": 0.9,
+   "threshold_unit": "시가총액 누적 비중(0~1)",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C2",
+   "name": "가치 계산 가능",
+   "metric": "PBR (KRX, 사업보고서 기준)",
+   "rule": ">",
+   "why": "자본잠식 등 PBR≤0은 1/PBR 비교가 무의미",
+   "source": "quant/reports/quant-backtest-report.md 3장 (한국 재현 백테스트)",
+   "key": "C2",
+   "label": "가치 계산 가능",
+   "rule_text": "PBR > 0",
+   "threshold": 0,
+   "threshold_unit": "PBR",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C3",
+   "name": "가치 상위 1/3",
+   "metric": "가치 백분위 = 유니버스 안 1/PBR 순위(0~100)",
+   "rule": ">=",
+   "why": "장부가 대비 상대적으로 싼 종목 그룹",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.936·938",
+   "key": "C3",
+   "label": "가치 상위 1/3",
+   "rule_text": ">= 66.7 (P3), <= 33.3이면 하위 1/3 (P1)",
+   "threshold": 66.7,
+   "threshold_unit": "가치 백분위",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C4",
+   "name": "모멘텀 계산 가능",
+   "metric": "MOM2-12 이력",
+   "rule": ">=",
+   "why": "신규 상장 1년 미만은 계산 불가",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.936-937",
+   "key": "C4",
+   "label": "모멘텀 계산 가능",
+   "rule_text": "최근 1개월을 뺀 과거 12개월 가격이 있음",
+   "threshold": 12,
+   "threshold_unit": "MOM2-12 계산에 필요한 가격 이력(개월)",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C5",
+   "name": "모멘텀 상위 1/3",
+   "metric": "모멘텀 백분위 = 유니버스 안 MOM2-12 순위(0~100)",
+   "rule": ">=",
+   "why": "최근 1년(최근 1개월 제외) 상대적으로 강했던 종목 그룹",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.936-938",
+   "key": "C5",
+   "label": "모멘텀 상위 1/3",
+   "rule_text": ">= 66.7 (P3), <= 33.3이면 하위 1/3 (P1)",
+   "threshold": 66.7,
+   "threshold_unit": "모멘텀 백분위",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C6",
+   "name": "결합 상위 1/3",
+   "metric": "결합 점수 = (가치 백분위 + 모멘텀 백분위) / 2",
+   "rule": ">=",
+   "why": "가치·모멘텀 음의 상관(한국 −0.65) → 50/50 결합 시 변동성 절반 이하",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.939; quant/reports/quant-backtest-report.md 3장 (한국 재현 백테스트) 3-1·3-2",
+   "key": "C6",
+   "label": "결합 상위 1/3",
+   "rule_text": "결합 점수의 유니버스 내 순위 상위 1/3",
+   "threshold": 66.7,
+   "threshold_unit": "결합 점수의 유니버스 내 순위 백분위",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  },
+  {
+   "id": "C7",
+   "name": "금융업종 여부(주의 표시)",
+   "metric": "업종",
+   "rule": "question",
+   "why": "은행·보험은 자본 구조가 달라 PBR 비교 의미가 다름",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) p.934; quant/data/processed/asness_scores_latest.csv",
+   "key": "C7",
+   "label": "금융업종 여부(주의 표시)",
+   "rule_text": "금융·보험이면 '가치 비교 주의' 표시 (논문은 금융주 제외, 한국 적용판은 포함)",
+   "threshold": null,
+   "threshold_unit": "업종이 금융·보험인가",
+   "data_status": "보유",
+   "data": "quant/data/processed/asness_scores_latest.csv (원천 quant/data/raw/pbr·marcap·prices.parquet)"
+  }
+ ],
+ "rebalance": "월말 재계산, 화면은 주간 배치로 갱신",
+ "cost": "회전율 × 편도 0.215% 차감(백테스트)",
+ "backtest_reference": {
+  "period": "2015-02~2026-10 (142개월, 비용 차감)",
+  "value_sharpe": 0.11,
+  "momentum_sharpe": 0.14,
+  "combo_sharpe": 0.3,
+  "value_momentum_corr": -0.65,
+  "combo_mdd": -0.32,
+  "combo_p3_p1_annual": 0.048,
+  "source": "quant/reports/quant-backtest-report.md 3장 (한국 재현 백테스트) 3-1"
+ },
+ "principles": [
+  {
+   "id": "P1",
+   "text": "가치와 모멘텀은 여러 시장·자산군에서 관찰되며, 같은 시장 안에서 서로 강한 음의 상관을 가진다.",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3)"
+  },
+  {
+   "id": "P2",
+   "text": "음의 상관 때문에 50/50 결합은 개별 팩터보다 위험 대비 성과가 좋아진다(미국 주식: 가치 0.26, 모멘텀 0.45, 결합 0.86).",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3) Table I"
+  },
+  {
+   "id": "P3",
+   "text": "팩터 점수는 같은 시점 종목 간 상대 순위이며 개별 종목의 앞날을 맞히는 예측이 아니다. 효과는 넓게 분산한 묶음의 평균으로만 관찰된다.",
+   "source": "Asness, Moskowitz & Pedersen (2013) Value and Momentum Everywhere, Journal of Finance 68(3); design/quant-ai-integrated-design.md 7-2"
+  },
+  {
+   "id": "P4",
+   "text": "팩터 비중을 시기별로 크게 바꾸는 타이밍은 근거가 약하며, 여러 팩터를 꾸준히 분산해 유지하는 편이 낫다.",
+   "source": "Asness (2016) The Siren Song of Factor Timing, Journal of Portfolio Management"
+  },
+  {
+   "id": "P5",
+   "text": "가치는 몇 년씩 부진할 수 있다. 부진은 싼 종목과 비싼 종목의 가격 차이 확대에서 크게 왔고, 그래서 다른 팩터와 섞어야 한다.",
+   "source": "Asness (2020) Is (Systematic) Value Investing Dead?, AQR Perspective"
+  },
+  {
+   "id": "P6",
+   "text": "가치 신호는 개별 기업의 질을 판단하지 않는다. 싼 데에는 이유가 있을 수 있고, 가치는 모멘텀·품질 같은 다른 팩터와 함께 쓸 때 의미가 커진다.",
+   "source": "Asness, Frazzini, Israel & Moskowitz (2015) Fact, Fiction, and Value Investing, Journal of Portfolio Management"
+  },
+  {
+   "id": "P7",
+   "text": "한국 재현(2015-02~2026-10, 비용 차감): 가치·모멘텀 상관 −0.65, 결합 샤프 0.30 > 가치 0.11·모멘텀 0.14. 성격은 논문과 같지만 수익 수준은 낮았다.",
+   "source": "quant/reports/quant-backtest-report.md 3장 (한국 재현 백테스트) 3-1·3-2"
+  }
+ ]
+}

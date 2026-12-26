@@ -1,0 +1,20 @@
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+.venv-rag/
+
+# 비밀·개인 설정(키는 환경 변수로만)
+.env
+
+# 재생성 스크립트의 임시 캐시
+data/13f/_cache/
+
+# 질문별 로그(실행 중 생김)
+logs/
+
+# 만든 콘텐츠(대가들의 논쟁 주간 결과, scripts/debate/run_debate.py가 씀)
+content/
+
+# 팀원 RAG 인덱스(용량이 커서 따로 받음)
+persona_rag_6p/

@@ -1,0 +1,554 @@
+{
+ "schema": "persona-criteria/v2",
+ "persona": "wood",
+ "display_name": "캐시 우드",
+ "version": "v2.0",
+ "as_of": "2026-12-04",
+ "derived_from": {
+  "file": "ai/train/criteria/wood.json",
+  "ref": "origin/ai-data",
+  "version": "v1",
+  "sha256": "e0591902c4305772d79e3e3e5981a262b80f9a27bdf0140db82c3ffee4d4f263"
+ },
+ "note": "수치 기준선은 공개 자료와 13F 분석을 바탕으로 팀이 정한 초안이다(우드 본인이 공표한 숫자가 아님). 원칙 문장은 요약이며 인용이 아니다.",
+ "team_note": "기준선은 팀이 공개 원칙을 한국 지표로 옮기려고 정한 값이며, 투자자 본인이 직접 제시한 숫자가 아닙니다.",
+ "summary": {
+  "count_roles": [
+   "core"
+  ],
+  "template": "우드 기준 {n}개 중 {pass}개 충족",
+  "unknown_suffix": ", 확인 필요·자료 없음 {unknown}개",
+  "bands": [
+   {
+    "min_pass": 4,
+    "text": "우드 기준과 많이 겹침"
+   },
+   {
+    "min_pass": 2,
+    "text": "일부 겹침"
+   },
+   {
+    "min_pass": 0,
+    "text": "겹치는 점이 적음"
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "W-C1",
+   "key": "rev_growth_1y",
+   "label": "최근 1년 매출 성장률",
+   "role": "core",
+   "metric_desc": "rev_growth_1y",
+   "metric": {
+    "key": "rev_growth_1y",
+    "unit": "%",
+    "decimals": 1,
+    "compare": "raw",
+    "period": "fin_span:1",
+    "outputs": [
+     "industry",
+     "industry_percentile"
+    ]
+   },
+   "rule": {
+    "type": "any_of",
+    "rules": [
+     {
+      "op": ">=",
+      "value": 25
+     },
+     {
+      "metric": "rev_growth_industry_pct",
+      "op": ">=",
+      "value": 80
+     }
+    ]
+   },
+   "threshold_text": ">= 25% 또는 같은 업종 안 상위 20%",
+   "why": "고성장 선호. 신규 편입이 매출 성장 상위 분위에서 잦았음",
+   "principles": [
+    "WOOD-P10",
+    "WOOD-P3"
+   ],
+   "source": [
+    "ai-status/우드_신규편입모델_실험.md",
+    "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)"
+   ],
+   "data": {
+    "source": "DART",
+    "status": "보유"
+   }
+  },
+  {
+   "id": "W-C2",
+   "key": "rev_cagr_3y",
+   "label": "3년 연평균 매출 성장률(2022→2025)",
+   "role": "core",
+   "metric_desc": "rev_cagr_3y",
+   "metric": {
+    "key": "rev_cagr_3y",
+    "unit": "%",
+    "decimals": 1,
+    "period": "fin_span:3"
+   },
+   "rule": {
+    "type": "threshold",
+    "op": ">=",
+    "value": 15
+   },
+   "threshold_text": ">= 15%",
+   "why": "한 해 반짝 성장이 아니라 여러 해 이어지는 성장인지 확인(3~5년 관점)",
+   "principles": [
+    "WOOD-P5"
+   ],
+   "source": [
+    "ARK 고객센터 How does ARK value companies (https://helpcenter.ark-funds.com/en/how-does-ark-value-companies)"
+   ],
+   "data": {
+    "source": "DART",
+    "status": "보유"
+   }
+  },
+  {
+   "id": "W-C3",
+   "key": "theme_level",
+   "label": "혁신 플랫폼 테마 연결",
+   "role": "core",
+   "metric_desc": "theme_level",
+   "rule": {
+    "type": "manual",
+    "reason": "팀 판단(사업보고서 기반) 표가 팀 데이터에 없어 판정하지 않음"
+   },
+   "threshold_text": "직접(충족) / 간접(부분) / 해당 약함(미충족)",
+   "why": "ARK 5대 혁신 플랫폼과 ETF 테마에 해당하는지. 사업 설명 기반 팀 판단(추론)",
+   "principles": [
+    "WOOD-P1",
+    "WOOD-P2"
+   ],
+   "source": [
+    "ARK Invest, Big Ideas 2026 (https://ark-invest.com/big-ideas-2026/)",
+    "팀 판단(사업보고서 사업 개요 기준)"
+   ],
+   "data": {
+    "source": "팀 판단(사업보고서 사업 개요 기준)",
+    "status": "정성"
+   }
+  },
+  {
+   "id": "W-C4",
+   "key": "capex_to_revenue",
+   "label": "미래 투자 강도(설비투자/매출)",
+   "role": "core",
+   "metric_desc": "capex_to_revenue",
+   "metric": {
+    "key": "capex_to_revenue",
+    "unit": "%",
+    "decimals": 1
+   },
+   "rule": {
+    "type": "threshold",
+    "op": ">=",
+    "value": 5
+   },
+   "threshold_text": ">= 5%",
+   "why": "비용 하락 곡선을 만들 생산·연구 투자를 하고 있는지. R&D 데이터가 없어 설비투자로 대신함",
+   "principles": [
+    "WOOD-P4"
+   ],
+   "source": [
+    "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)"
+   ],
+   "data": {
+    "source": "DART",
+    "status": "보유"
+   }
+  },
+  {
+   "id": "W-C5",
+   "key": "wood_sector_weight",
+   "label": "우드 13F 업종 비중",
+   "role": "core",
+   "metric_desc": "wood_sector_weight",
+   "metric": {
+    "key": "sector_weight",
+    "params": {
+     "table": "sector_weights_2026Q2",
+     "scale": 100
+    },
+    "unit": "%",
+    "decimals": 1,
+    "outputs": [
+     "sector"
+    ]
+   },
+   "rule": {
+    "type": "threshold",
+    "op": ">=",
+    "value": 10
+   },
+   "on_missing": [
+    {
+     "if": {
+      "all": [
+       {
+        "present": "sector"
+       },
+       {
+        "present": "table:sector_weights_2026Q2"
+       }
+      ]
+     },
+     "status": "미충족",
+     "value": 0.0,
+     "reason": "2026-Q2 13F에 이 업종 비중이 없음"
+    },
+    {
+     "reason": "업종 정보 없음"
+    }
+   ],
+   "threshold_text": ">= 10% (최근 13F 분기, 소수 첫째 자리 반올림 기준)",
+   "why": "우드가 실제로 돈을 많이 둔 업종인지(행동 근거)",
+   "principles": [
+    "WOOD-P9",
+    "WOOD-P10"
+   ],
+   "source": [
+    "SEC 13F ARK Investment Management, data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx",
+    "ai-status/우드_신규편입모델_실험.md"
+   ],
+   "data": {
+    "source": "SECW",
+    "status": "보유"
+   }
+  }
+ ],
+ "principles": [
+  {
+   "id": "WOOD-P1",
+   "title": "5대 혁신 플랫폼",
+   "text": "ARK는 파괴적 혁신의 핵심 플랫폼으로 인공지능, 로보틱스, 에너지 저장, 퍼블릭 블록체인, 멀티오믹스 시퀀싱을 꼽는다.",
+   "source": "ARK Invest, Big Ideas 2026 (https://ark-invest.com/big-ideas-2026/)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK Invest, Big Ideas 2026",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P2",
+   "title": "융합",
+   "text": "ARK는 여러 혁신 플랫폼이 서로 맞물리는 융합(convergence)이 성장 속도를 키운다고 본다.",
+   "source": "ARK Invest, Big Ideas 2026 (https://ark-invest.com/big-ideas-2026/)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK Invest, Big Ideas 2026",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P3",
+   "title": "파괴적 혁신의 정의",
+   "text": "ARK가 말하는 파괴적 혁신은 ① 비용이 크게 내려가 새 수요를 만들고 ② 여러 산업·지역에 걸치며 ③ 다른 혁신의 토대가 되는 기술이다.",
+   "source": "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK Investment Process",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P4",
+   "title": "비용 하락 곡선",
+   "text": "ARK의 리서치 과정은 라이트의 법칙(누적 생산량이 두 배가 될 때마다 단가가 일정 비율로 내려간다는 경험칙) 같은 비용 하락 모델을 쓴다.",
+   "source": "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK Investment Process",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P5",
+   "title": "3~5년 관점",
+   "text": "ARK는 편입 종목을 최소 3~5년의 투자 가능성으로 평가하고, 종목마다 테마 관련성(Thematic Relevance)을 따로 관리한다.",
+   "source": "ARK 고객센터 How does ARK value companies (https://helpcenter.ark-funds.com/en/how-does-ark-value-companies)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK 고객센터 How does ARK value companies",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P6",
+   "title": "7년 이상 장기 관점",
+   "text": "ARK는 ETF 투자자에게 한 번의 전체 투자 사이클, 7년 이상의 장기 관점을 권한다.",
+   "source": "ARK 고객센터 How long should I invest in the ARK ETFs (https://helpcenter.ark-funds.com/how-long-should-i-invest-in-the-ark-etfs)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK 고객센터 How long should I invest in the ARK ETFs",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P7",
+   "title": "종목 점검 6항목",
+   "text": "ARK의 종목 점검 항목은 회사·사람·문화, 실행력, 해자·진입장벽, 제품 리더십, 밸류에이션, 투자논리 위험의 6가지다.",
+   "source": "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)",
+   "evidence_status": "not_in_local_sources",
+   "evidence": [
+    {
+     "kind": "not_in_local_sources",
+     "doc": "ARK Investment Process",
+     "note": "ARK 원문(웹·PDF)이 로컬에 저장돼 있지 않음. 문장은 팀 요약"
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P8",
+   "title": "하락 종목 늘림(13F)",
+   "text": "우드(ARK)의 13F에서 직전 분기 하락폭 하위 20% 종목은 41%가 늘림·13%가 줄임이었고, 상승폭 상위 20% 종목은 19%가 늘림·46%가 줄임이었다(2017~2026).",
+   "source": "ai-status/팀원모델_한국주식_적용점검.md (우드 W1 직전 분기 수익률 5분위 통계)",
+   "evidence_status": "verified",
+   "evidence": [
+    {
+     "kind": "data",
+     "claim": "직전 분기 수익률 하위 20%: 늘림 41% / 줄임 13%, 상위 20%: 늘림 19% / 줄임 46%",
+     "path": "AI팀_성능모델_v1/3_보고서/팀원모델_한국주식_적용점검.md",
+     "check": {
+      "contains": [
+       "| 하위 20% | 41% / 13% |",
+       "| 상위 20% | 19% / 46% |"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P9",
+   "title": "업종 비중(13F)",
+   "text": "우드의 2026-Q2 13F는 190종목, 상위 10종목 비중 39%, 업종 비중은 IT 46.2%·헬스케어 16.8%·경기소비재 10.0%·금융 9.7%·산업재 9.3%다.",
+   "source": "SEC 13F ARK Investment Management, data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx",
+   "evidence_status": "verified",
+   "evidence": [
+    {
+     "kind": "data",
+     "claim": "2026-Q2 13F 190종목",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2026-Q2"
+      },
+      "column": "종목 수",
+      "equals": 190
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "2026-Q2 상위 10종목 비중 39%",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2026-Q2"
+      },
+      "column": "상위10 비중",
+      "round": 2,
+      "equals": 0.39
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "2026-Q2 업종 비중 IT 46.2%·헬스케어 16.8%·경기소비재 10.0%·금융 9.7%·산업재 9.3%",
+     "path": "old_캐시우드/data/wood_13f_sector_weights.csv",
+     "check": {
+      "csv_where": {
+       "quarter": "2026-Q2"
+      },
+      "key": "sector",
+      "column": "weight",
+      "round": 3,
+      "equals_map": {
+       "IT": 0.462,
+       "헬스케어": 0.168,
+       "경기소비재": 0.1,
+       "금융": 0.097,
+       "산업재": 0.093
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P10",
+   "title": "신규 편입 패턴(13F)",
+   "text": "우드의 신규 편입은 매출 성장이 빠르고, 우드가 이미 많이 보유한 업종에 속하며, 매출 규모가 일정 수준 이상인 종목에서 잦았다(미국 13F 2020~2026 검증).",
+   "source": "ai-status/우드_신규편입모델_실험.md",
+   "evidence_status": "verified",
+   "evidence": [
+    {
+     "kind": "data",
+     "claim": "매출 규모·매출 성장·우드 업종 비중 3특징으로 미국 분기 AUC 0.773",
+     "path": "AI팀_성능모델_v1/3_보고서/우드_신규편입모델_실험.md",
+     "check": {
+      "contains": [
+       "**규모 + 성장 + 우드 업종 비중 (추천)** | **0.773**"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "WOOD-P11",
+   "title": "2021~2022 축소(13F)",
+   "text": "ARK 13F 주식 평가액은 2021-Q2 537억 달러에서 2022-Q4 115억 달러로 줄었고, 2022-Q3에는 113종목을 전량 정리해 종목 수가 339개에서 235개로 줄었다.",
+   "source": "SEC 13F ARK Investment Management, data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx",
+   "evidence_status": "verified",
+   "evidence": [
+    {
+     "kind": "data",
+     "claim": "13F 주식 평가액 2021-Q2 537억 달러",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2021-Q2"
+      },
+      "column": "주식 평가액 합(USD)",
+      "scale": 1e-08,
+      "round": 0,
+      "equals": 537
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "13F 주식 평가액 2022-Q4 115억 달러",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2022-Q4"
+      },
+      "column": "주식 평가액 합(USD)",
+      "scale": 1e-08,
+      "round": 0,
+      "equals": 115
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "2022-Q3 전량 매도 113종목",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2022-Q3"
+      },
+      "column": "전량 매도 수",
+      "equals": 113
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "종목 수 2022-Q2 339개 → 2022-Q3 235개",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2022-Q2"
+      },
+      "column": "종목 수",
+      "equals": 339
+     }
+    },
+    {
+     "kind": "data",
+     "claim": "2022-Q3 종목 수 235개",
+     "path": "old_캐시우드_데이터.xlsx",
+     "check": {
+      "sheet": "분기지표",
+      "where": {
+       "투자자": "우드",
+       "분기": "2022-Q3"
+      },
+      "column": "종목 수",
+      "equals": 235
+     }
+    }
+   ]
+  }
+ ],
+ "output_rule": "충족 개수로 요약: 4~5개 \"우드 기준과 많이 겹침\", 2~3개 \"일부 겹침\", 0~1개 \"겹치는 점이 적음\". 점수·순위·확률은 노출하지 않음.",
+ "reference": {
+  "sector_weights_2026Q2": {
+   "IT": 0.4615,
+   "헬스케어": 0.1677,
+   "경기소비재": 0.1,
+   "금융": 0.0973,
+   "산업재": 0.093,
+   "커뮤니케이션": 0.0127,
+   "소재": 0.0025,
+   "유틸리티": 0.0013
+  },
+  "reference_metrics": [
+   {
+    "name": "PER",
+    "note": "우드 관점에서는 기준이 아니라 참고. 높거나 적자여도 탈락시키지 않지만, 성장 근거를 더 엄격히 확인"
+   },
+   {
+    "name": "PBR",
+    "note": "참고 지표"
+   },
+   {
+    "name": "ROE(근사)",
+    "note": "PBR ÷ PER로 근사. PER이 0(적자·산출 불가)이면 표시하지 않음"
+   }
+  ],
+  "not_important": [
+   "단기 주가 등락 자체",
+   "낮은 PER·PBR 자체(가치주 여부)",
+   "배당",
+   "벤치마크 지수 비중"
+  ],
+  "source_keys": {
+   "BI": "ARK Invest, Big Ideas 2026 (https://ark-invest.com/big-ideas-2026/)",
+   "PROC": "ARK Investment Process (https://research.ark-invest.com/hubfs/1_Download_Files_ARK-Invest/Investor%20Resources/ARK_Investment-Process.pdf)",
+   "VAL": "ARK 고객센터 How does ARK value companies (https://helpcenter.ark-funds.com/en/how-does-ark-value-companies)",
+   "HOR": "ARK 고객센터 How long should I invest in the ARK ETFs (https://helpcenter.ark-funds.com/how-long-should-i-invest-in-the-ark-etfs)",
+   "13F": "SEC 13F ARK Investment Management, data/13f/13F_페르소나4인_보유내역_2013Q4-2026Q2.xlsx",
+   "W1": "ai-status/팀원모델_한국주식_적용점검.md (우드 W1 직전 분기 수익률 5분위 통계)",
+   "NEW": "ai-status/우드_신규편입모델_실험.md",
+   "SECW": "models/persona13f_kr/data/wood_13f_sector_weights.csv (2026-Q2)",
+   "CTX": "knowledge/00-project-context.md",
+   "GUIDE": "guide/LLM페르소나_작업_가이드라인.docx 2장",
+   "KRX": "quant/data/raw/pbr.parquet·marcap.parquet (2026-11-24)",
+   "DART": "quant/data/raw/dart_fin.parquet (OpenDART 2025 사업연도, 연결 우선)"
+  },
+  "as_of_v1": "재무 DART 2025 사업연도 · 시세 지표 KRX 2026-11-24 · 우드 13F 2026-Q2"
+ }
+}

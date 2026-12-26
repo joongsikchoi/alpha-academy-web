@@ -1,0 +1,27 @@
+# 비밀값: .env.example 만 올린다
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 백업·로그·생성물
+*.bak*
+*.log
+setup-db-log.txt
+apply-log.txt
+*.db
+*.db-journal
+*.sqlite
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+
+# 로컬 전용
+alpha-local-check/handoff-local/
+**/test-account.txt
+*.parquet

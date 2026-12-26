@@ -1,0 +1,42 @@
+{
+  "task": "dennis",
+  "device": "cuda",
+  "features": [
+    "brk_strength",
+    "n_ratio",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "vol_ratio20",
+    "pos_52w",
+    "dist_52w_low",
+    "log_tv20",
+    "tv_rank_pct",
+    "ma_gap50",
+    "ma_gap200",
+    "up_days20",
+    "hist_vol60",
+    "n_breakouts_60",
+    "kospi_ret20",
+    "kospi_ret60",
+    "kospi_above_ma200",
+    "kospi_vol20",
+    "kosdaq_ret20",
+    "kosdaq_ret60",
+    "kosdaq_above_ma200",
+    "kosdaq_vol20"
+  ],
+  "seq": {
+    "L": 60,
+    "stride": 1
+  },
+  "folds": 7,
+  "minutes": 1.0,
+  "pos_rate_mean": 0.23492413605973908,
+  "prauc_mlp_mean": 0.30610750374014023,
+  "prauc_lstm_mean": 0.3029067760778948,
+  "prauc_transformer_mean": 0.3068929237760974,
+  "prauc_lgbm_mean_same_folds": 0.2736107347076043,
+  "prauc_logit_mean_same_folds": 0.29138768656680053
+}

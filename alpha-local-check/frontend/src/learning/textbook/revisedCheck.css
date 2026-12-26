@@ -1,0 +1,4 @@
+.textbook .checkMaterial { margin-bottom:20px; min-width:0 }
+.textbook .checkMaterial>p { margin:0 0 16px }
+.readerBody .marketBook .checkMaterial .lcTable table { width:100%; table-layout:auto; white-space:nowrap }
+.checkMaterial .lcTable:focus-visible { outline:2px solid var(--brand) }

@@ -1,0 +1,7 @@
+data/*
+logs/*
+!data/.gitkeep
+!logs/.gitkeep
+*.tar.gz
+
+alpha-images.tar.gz
